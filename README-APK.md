@@ -2,6 +2,8 @@
 
 **Instal instan (PWA):** buka <https://idlyyy.github.io/eeee/> di Chrome HP → menu `⋮` → **Tambahkan ke layar utama / Install app**. Ikon D'VILLA muncul dan aplikasi berjalan 100% offline (service worker sudah meng-cache seluruh aplikasi).
 
+**Unduh APK terbaru (v1.1.0):** <https://github.com/IDLyyy/eeee/releases/download/v1.1.0-apk/DVILLA-PMS-debug.apk>
+
 **APK hasil build otomatis:** <https://github.com/IDLyyy/eeee/actions> → run terakhir → **Artifacts** → `dvilla-pms-apk`.
 
 Di laptop ini belum terpasang **Android SDK / Gradle / Android Studio**, sehingga file `.apk` biner belum bisa di-compile langsung secara lokal. Folder ini sudah disiapkan lengkap agar Anda bisa menghasilkan file `app-debug.apk` dalam hitungan menit.
