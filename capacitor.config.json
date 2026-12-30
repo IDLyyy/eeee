@@ -1,0 +1,13 @@
+{
+  "appId": "id.dvilla.pms",
+  "appName": "D'VILLA PMS",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

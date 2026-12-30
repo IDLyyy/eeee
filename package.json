@@ -1,0 +1,18 @@
+{
+  "name": "dvilla-pms-apk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "D'VILLA Property & Housing Management System — Android APK Wrapper",
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
