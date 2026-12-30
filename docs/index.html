@@ -701,6 +701,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 }
 .toast.error { border-left-color: #F87171; background: rgba(60, 12, 12, 0.9); }
 .toast.warn  { border-left-color: #FBBF24; background: rgba(60, 34, 6, 0.9); }
+.toast-ic {
+  width: 24px; height: 24px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--emerald-500); color: #04231A;
+  animation: toastPop 0.5s var(--ease-spring) both 0.06s;
+}
+.toast-ic svg { width: 13px; height: 13px; }
+@keyframes toastPop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .toast.out { opacity: 0; transform: translateY(8px) scale(0.96); transition: opacity 0.2s ease, transform 0.22s ease; }
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(18px) scale(0.94); }
@@ -756,6 +764,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 }
 .empty-state h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; color: var(--emerald-900); margin-bottom: 6px; }
 .empty-state p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+.empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
 /* Segmented sub-tabs */
 .sub-tabs {
@@ -871,9 +880,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .btn-icon { border-radius: 50%; }
   .project-body { padding: 16px; }
   .tabs { display: flex; width: 100%; border-radius: 999px; padding: 4px; }
-  .tab { flex: 1 0 auto; justify-content: center; border-radius: 999px; min-height: 42px; padding: 0 13px; }
+  .tab { flex: 1 0 auto; justify-content: center; border-radius: 999px; min-height: 44px; padding: 0 14px; }
   .sub-tabs { border-radius: 999px; }
-  .sub-tab { border-radius: 999px; min-height: 38px; }
+  .sub-tab { border-radius: 999px; min-height: 44px; padding: 0 14px; }
   .mode-btn { border-radius: 999px; }
   .toast { border-radius: 999px; padding: 13px 18px; }
   .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
@@ -887,9 +896,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   /* Project header compact */
   .flex-between.mb-12 { flex-wrap: nowrap; gap: 6px; }
   .flex-between.mb-12 > .flex { gap: 6px; flex-wrap: nowrap; }
-  #backDash { flex: none; width: 40px; min-height: 40px; padding: 0; font-size: 0; border-radius: 50%; }
+  #backDash { flex: none; width: 44px; min-height: 44px; padding: 0; font-size: 0; border-radius: 50%; }
   #backDash::before { content: '←'; font-size: 18px; line-height: 1; }
-  #editCurrProj, #delCurrProj { padding: 0 11px; font-size: 12.5px; }
+  #editCurrProj, #delCurrProj { padding: 0 12px; font-size: 12.5px; }
+  .btn-sm { min-height: 44px; padding: 0 15px; }
 
   /* Toolbar: reports & lots */
   .toolbar > .btn { flex: 1 1 auto; }
@@ -913,7 +923,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .lot-row-pct { font-size: 12px; font-weight: 700; color: var(--emerald-800); }
   .lot-row .progress-track { display: block; height: 7px; }
   .lot-row .progress-fill { display: block; }
-  .lot-row-del { align-self: center; flex: none; width: 36px; min-height: 36px; }
+  .lot-row-del { align-self: center; flex: none; width: 44px; min-height: 44px; }
   .lot-empty { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 
   /* Siteplan toolbar compact */
@@ -921,10 +931,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .sp-toolbar .sp-tools-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
   .sp-toolbar .sp-tools-group::-webkit-scrollbar { display: none; }
   .sp-toolbar .sp-tools-group:first-child { flex: 1 0 100%; }
-  .sp-toolbar .mode-btn { flex: none; min-height: 36px; padding: 0 11px; font-size: 12px; }
+  .sp-toolbar .mode-btn { flex: none; min-height: 44px; padding: 0 13px; font-size: 12px; }
   .sp-toolbar .mode-btn svg { width: 13px; height: 13px; }
-  .sp-toolbar .btn-sm { min-height: 36px; }
-  .sp-toolbar .btn-icon { width: 36px; min-height: 36px; }
+  .sp-toolbar .btn-sm { min-height: 44px; }
+  .sp-toolbar .btn-icon { width: 44px; min-height: 44px; }
   .sp-toolbar .zoom-readout { min-width: 40px; }
   .sp-banner { padding: 8px 12px; font-size: 12px; }
 }
@@ -1437,7 +1447,16 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   function toast(msg, type = 'ok') {
     const el = document.createElement('div');
     el.className = 'toast' + (type === 'error' ? ' error' : type === 'warn' ? ' warn' : '');
-    el.textContent = msg;
+    if (type === 'ok' || !type) {
+      const ic = document.createElement('span');
+      ic.className = 'toast-ic';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+      el.appendChild(ic);
+    }
+    const tx = document.createElement('span');
+    tx.textContent = msg;
+    el.appendChild(tx);
     $('#toastWrap').appendChild(el);
     setTimeout(() => {
       el.classList.add('out');
@@ -1943,7 +1962,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
       </div>` : `<div class="empty-state">
         <h3>${state.searchProject ? 'Proyek tidak ditemukan' : 'Belum ada proyek perumahan'}</h3>
         <p>${state.searchProject ? 'Coba ubah kata kunci pencarian Anda.' : 'Tambahkan proyek perumahan pertama untuk mulai mengelola siteplan dan kavling.'}</p>
-        <button class="btn btn-primary" id="emptyAddBtn" type="button">+ Tambah Perumahan Baru</button>
+        <div class="empty-actions">
+          ${state.searchProject ? '<button class="btn btn-secondary" id="clearSearchBtn" type="button">Hapus Pencarian</button>' : ''}
+          <button class="btn btn-primary" id="emptyAddBtn" type="button">+ Tambah Perumahan Baru</button>
+        </div>
       </div>`}
     `;
 
@@ -1955,6 +1977,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
     });
     $('#dashAddBtn').addEventListener('click', () => openProjectModal(null));
     $('#emptyAddBtn')?.addEventListener('click', () => openProjectModal(null));
+    $('#clearSearchBtn')?.addEventListener('click', () => {
+      state.searchProject = '';
+      render();
+    });
     root.querySelectorAll('[data-p-open]').forEach(b => b.addEventListener('click', () => openProject(b.dataset.pOpen, 'siteplan')));
     root.querySelectorAll('[data-p-edit]').forEach(b => b.addEventListener('click', () => openProjectModal(b.dataset.pEdit)));
     root.querySelectorAll('[data-p-del]').forEach(b => b.addEventListener('click', () => deleteProject(b.dataset.pDel)));
