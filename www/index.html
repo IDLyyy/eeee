@@ -688,6 +688,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .card { box-shadow: none; break-inside: avoid; }
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body>
 <div class="app">
@@ -2922,6 +2924,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
     }
   })();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.Capacitor) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>

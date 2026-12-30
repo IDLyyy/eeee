@@ -1,0 +1,2934 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+<meta name="theme-color" content="#083A28" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="D'VILLA" />
+<title>D'VILLA – Property &amp; Housing Management System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23083A28'/%3E%3Cpath d='M16 44V26l16-12 16 12v18a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4Z' fill='none' stroke='%2310B981' stroke-width='4' stroke-linejoin='round'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='20' font-weight='700'%3ED%3C/text%3E%3C/svg%3E" />
+<style>
+:root {
+  --emerald-950: #05261A;
+  --emerald-900: #083A28;
+  --emerald-800: #0B4D35;
+  --emerald-700: #0F6B4A;
+  --emerald-600: #11825A;
+  --emerald-500: #10B981;
+  --emerald-100: #DCFCE7;
+  --emerald-50:  #ECFDF5;
+
+  --white: #FFFFFF;
+  --bg:    #F4F6F5;
+  --bg-2:  #ECEFEE;
+  --line:  #DCE3DF;
+  --line-2:#C9D3CE;
+  --text:  #14201B;
+  --muted: #5A6862;
+  --subtle:#7A8781;
+
+  --st-ts:  #10B981;
+  --st-bk:  #F59E0B;
+  --st-kpr: #2563EB;
+  --st-tj:  #EF4444;
+  --st-st:  #0B4D35;
+
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --warn:   #D97706;
+  --warn-bg:#FFFBEB;
+  --info:   #1D4ED8;
+  --info-bg:#EFF6FF;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 18px;
+  --shadow: 0 2px 10px rgba(8, 58, 40, 0.05), 0 1px 2px rgba(8, 58, 40, 0.06);
+  --shadow-lg: 0 16px 40px rgba(5, 38, 26, 0.16), 0 2px 8px rgba(5, 38, 26, 0.08);
+  --sidebar-w: 264px;
+  --header-h: 64px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--emerald-500);
+  outline-offset: 2px;
+}
+img { max-width: 100%; display: block; }
+.tabular { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* ---------- Layout ---------- */
+.app { display: flex; min-height: 100vh; min-height: 100svh; }
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 40;
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-900) 100%);
+  color: #EAF3EF;
+  display: flex; flex-direction: column;
+  padding: 20px 14px;
+  transition: transform 0.25s cubic-bezier(.22,1,.36,1);
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 10px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 14px;
+}
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: rgba(16,185,129,0.16);
+  border: 1px solid rgba(16,185,129,0.45);
+  display: grid; place-items: center; flex: none;
+}
+.brand-text strong { display: block; font-size: 18px; letter-spacing: 0.06em; color: #fff; line-height: 1.1; }
+.brand-text span { display: block; font-size: 11px; color: #9ED5BE; letter-spacing: 0.02em; margin-top: 2px; }
+
+.nav-group-label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  color: rgba(234,243,239,0.5);
+  padding: 10px 12px 6px;
+}
+.nav-list { display: flex; flex-direction: column; gap: 4px; }
+.nav-item {
+  width: 100%; display: flex; align-items: center; gap: 11px;
+  padding: 11px 12px; border-radius: 11px;
+  font-size: 14px; font-weight: 500; color: rgba(234,243,239,0.82);
+  text-align: left;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.nav-item svg { width: 18px; height: 18px; flex: none; opacity: 0.85; }
+.nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.nav-item.active { background: var(--emerald-700); color: #fff; font-weight: 600; }
+.nav-item.active svg { opacity: 1; }
+.nav-item:disabled { opacity: 0.4; cursor: not-allowed; }
+.nav-badge {
+  margin-left: auto; font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(255,255,255,0.14); color: #fff;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 10px 4px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px; color: rgba(234,243,239,0.65);
+}
+.db-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 10px; border-radius: 999px;
+  background: rgba(16,185,129,0.14); color: #A7F3D0;
+  font-size: 11.5px; font-weight: 600; margin-bottom: 6px;
+}
+.db-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-500); }
+
+.sidebar-backdrop {
+  position: fixed; inset: 0; z-index: 35;
+  background: rgba(5,38,26,0.45);
+  display: none;
+}
+.sidebar-backdrop.open { display: block; }
+
+.main-wrap {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 25;
+  height: var(--header-h);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.menu-btn {
+  display: none; width: 40px; height: 40px; border-radius: 10px;
+  place-items: center; color: var(--emerald-900);
+  background: var(--bg); border: 1px solid var(--line);
+}
+.topbar-title { min-width: 0; flex: 1; }
+.topbar-title h1 { font-size: 17px; font-weight: 700; color: var(--emerald-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-title p { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.content {
+  flex: 1;
+  padding: 22px 24px 48px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px; border-radius: var(--radius-sm);
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--emerald-800); color: #fff; }
+.btn-primary:hover { background: var(--emerald-700); }
+.btn-emerald { background: var(--emerald-600); color: #fff; }
+.btn-emerald:hover { background: var(--emerald-700); }
+.btn-secondary { background: #fff; color: var(--text); border-color: var(--line-2); }
+.btn-secondary:hover { background: var(--bg); border-color: var(--emerald-600); color: var(--emerald-900); }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
+.btn-danger:hover { background: #FEE2E2; }
+.btn-ghost { background: transparent; color: var(--muted); }
+.btn-ghost:hover { background: var(--bg-2); color: var(--text); }
+.btn-sm { min-height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+.btn-icon { width: 38px; min-height: 38px; padding: 0; }
+
+/* ---------- Cards & Grids ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-pad { padding: 18px 20px; }
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.section-head h2 { font-size: 18px; font-weight: 700; color: var(--emerald-900); }
+.section-head p { font-size: 13px; color: var(--muted); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.kpi-card.accent {
+  background: linear-gradient(135deg, var(--emerald-900), var(--emerald-700));
+  border-color: transparent; color: #fff;
+}
+.kpi-card.accent .kpi-label { color: #B7E4D1; }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.kpi-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.kpi-sub { font-size: 11.5px; color: var(--subtle); }
+
+.toolbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-box {
+  position: relative; flex: 1; min-width: 220px; max-width: 380px;
+}
+.search-box svg {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; color: var(--subtle); pointer-events: none;
+}
+.search-box input {
+  width: 100%; height: 42px; padding: 0 14px 0 38px;
+  border-radius: var(--radius-sm); border: 1px solid var(--line-2);
+  background: #fff; font-size: 14px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.project-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(8,58,40,0.09); border-color: var(--emerald-500); }
+.project-thumb {
+  position: relative; aspect-ratio: 16 / 9;
+  background: var(--emerald-50);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.project-thumb-empty { color: var(--emerald-700); font-size: 12.5px; text-align: center; padding: 12px; }
+.project-chip {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(8,58,40,0.88); color: #fff;
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+}
+.project-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.project-body h3 { font-size: 16.5px; font-weight: 700; color: var(--emerald-900); }
+.project-loc { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.project-loc svg { width: 14px; height: 14px; flex: none; color: var(--emerald-600); }
+.project-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  background: var(--bg); padding: 10px; border-radius: 10px;
+}
+.p-stat { text-align: center; }
+.p-stat strong { display: block; font-size: 16px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.p-stat span { display: block; font-size: 10.5px; color: var(--muted); }
+.project-actions { display: flex; gap: 8px; margin-top: auto; }
+.project-actions .btn-primary { flex: 1; }
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  padding: 10px 14px; border-radius: 10px 10px 0 0;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+  white-space: nowrap; border-bottom: 2px solid transparent;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.tab svg { width: 15px; height: 15px; }
+.tab:hover { color: var(--emerald-800); background: var(--emerald-50); }
+.tab.active { color: var(--emerald-800); border-bottom-color: var(--emerald-600); background: #fff; }
+
+/* ---------- Status badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; white-space: nowrap;
+}
+.badge-TS  { background: #D1FAE5; color: #065F46; }
+.badge-BK  { background: #FEF3C7; color: #92400E; }
+.badge-KPR { background: #DBEAFE; color: #1E40AF; }
+.badge-TJ  { background: #FEE2E2; color: #991B1B; }
+.badge-ST  { background: #0B4D35; color: #FFFFFF; }
+
+/* ---------- Siteplan Interactive ---------- */
+.siteplan-shell {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.sp-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #FAFBFB;
+  border-bottom: 1px solid var(--line);
+}
+.sp-tools-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mode-btn {
+  min-height: 36px; padding: 0 12px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--line-2); background: #fff; color: var(--text);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.mode-btn svg { width: 14px; height: 14px; }
+.mode-btn.active { background: var(--emerald-800); border-color: var(--emerald-800); color: #fff; }
+.mode-btn.active-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.zoom-readout {
+  min-width: 52px; text-align: center; font-size: 12.5px; font-weight: 700;
+  color: var(--emerald-900); font-variant-numeric: tabular-nums;
+}
+.sp-banner {
+  padding: 8px 16px; font-size: 12.5px; font-weight: 500;
+  background: var(--emerald-50); color: var(--emerald-900);
+  border-bottom: 1px solid #C6EFE0;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.sp-banner.mode-add  { background: var(--info-bg); color: var(--info); border-bottom-color: #BFDBFE; }
+.sp-banner.mode-move { background: var(--warn-bg); color: var(--warn); border-bottom-color: #FDE68A; }
+.sp-banner.mode-del  { background: var(--danger-bg); color: var(--danger); border-bottom-color: #FECACA; }
+
+.sp-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 62vh, 660px);
+  overflow: hidden;
+  background:
+    radial-gradient(#d5ddd9 1px, transparent 1px) 0 0 / 18px 18px,
+    #EEF2F0;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sp-viewport.panning { cursor: grabbing; }
+.sp-viewport.adding  { cursor: crosshair; }
+.sp-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  display: inline-block;
+}
+.sp-canvas img {
+  display: block;
+  max-width: none;
+  width: 1200px;
+  height: auto;
+  pointer-events: none;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+.sp-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  touch-action: none;
+}
+.sp-pin:hover, .sp-pin.selected {
+  transform: translate(-50%, -50%) scale(1.16);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.34);
+  z-index: 8;
+}
+.sp-pin.status-TS  { background: var(--st-ts); }
+.sp-pin.status-BK  { background: var(--st-bk); color: #1F1600; }
+.sp-pin.status-KPR { background: var(--st-kpr); }
+.sp-pin.status-TJ  { background: var(--st-tj); }
+.sp-pin.status-ST  { background: var(--st-st); }
+.sp-pin.dimmed { opacity: 0.18; pointer-events: none; }
+.sp-empty {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 24px; text-align: center;
+}
+.sp-empty-box {
+  background: #fff; border: 1.5px dashed var(--line-2); border-radius: var(--radius-lg);
+  padding: 32px 28px; max-width: 420px;
+}
+.sp-legend {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.legend-items { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text); font-weight: 500; }
+.legend-swatch { width: 12px; height: 12px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); }
+.legend-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip-filter {
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--line-2); background: #fff; color: var(--muted);
+}
+.chip-filter.active { background: var(--emerald-900); border-color: var(--emerald-900); color: #fff; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th {
+  font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--muted); background: #F8FAF9; white-space: nowrap;
+}
+tbody tr:hover { background: #F9FCFA; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Forms ---------- */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.col-span-2 { grid-column: span 2; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 42px; padding: 9px 12px;
+  border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  background: #fff; font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--emerald-600);
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.14);
+  outline: none;
+}
+.field input:read-only, .field textarea:read-only, .field select:disabled {
+  background: var(--bg); color: var(--muted);
+}
+.field textarea { min-height: 82px; resize: vertical; }
+.field-hint { font-size: 11.5px; color: var(--subtle); }
+.field-calc { font-weight: 800; color: var(--emerald-900); background: var(--emerald-50) !important; border-color: #A7F3D0 !important; }
+
+.fieldset-card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; background: #fff; margin-bottom: 14px;
+}
+.fieldset-card h4 {
+  font-size: 14px; font-weight: 700; color: var(--emerald-900);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px;
+}
+.fieldset-tag {
+  width: 24px; height: 24px; border-radius: 7px;
+  background: var(--emerald-50); color: var(--emerald-800);
+  font-size: 12px; font-weight: 800; display: grid; place-items: center;
+}
+
+/* ---------- Photo Gallery ---------- */
+.photo-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px; margin-top: 10px;
+}
+.photo-item {
+  position: relative; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--bg);
+}
+.photo-item img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.photo-item-doc {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 8px; text-align: center; height: 100%; font-size: 11px; color: var(--muted); gap: 4px;
+}
+.photo-del {
+  position: absolute; top: 5px; right: 5px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(20,32,27,0.78); color: #fff;
+  font-size: 14px; line-height: 1; display: grid; place-items: center;
+}
+.photo-cap {
+  position: absolute; inset: auto 0 0; padding: 3px 6px;
+  background: rgba(5,38,26,0.72); color: #fff; font-size: 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---------- Progress Bar ---------- */
+.progress-track {
+  height: 10px; border-radius: 999px; background: var(--bg-2); overflow: hidden; width: 100%;
+}
+.progress-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald-700), var(--emerald-500));
+  transition: width 0.25s ease;
+}
+
+/* ---------- Modals ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(5, 38, 26, 0.56);
+  backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: min(780px, 100%);
+  max-height: min(92vh, 92svh);
+  background: var(--bg);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.modal-sm { width: min(460px, 100%); background: #fff; }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.modal-head h3 { font-size: 17px; font-weight: 800; color: var(--emerald-900); }
+.modal-head p { font-size: 12.5px; color: var(--muted); }
+.modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+.modal-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 12px 20px; background: #fff; border-top: 1px solid var(--line);
+}
+.modal-foot-right { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+
+/* ---------- Director Lock ---------- */
+.lock-card {
+  max-width: 420px; margin: 36px auto;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 32px 26px; text-align: center; box-shadow: var(--shadow);
+}
+.lock-icon {
+  width: 58px; height: 58px; border-radius: 16px; margin: 0 auto 16px;
+  background: var(--emerald-50); color: var(--emerald-800);
+  display: grid; place-items: center;
+}
+.lock-card h3 { font-size: 20px; color: var(--emerald-900); margin-bottom: 6px; }
+.lock-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+
+/* ---------- Charts ---------- */
+.charts-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; margin-bottom: 18px; }
+.chart-box { min-height: 250px; display: flex; flex-direction: column; justify-content: center; }
+
+/* ---------- Alerts / Toast / Loading ---------- */
+.toast-wrap {
+  position: fixed; right: 16px; bottom: 16px; z-index: 120;
+  display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 32px));
+}
+.toast {
+  padding: 12px 15px; border-radius: 12px;
+  background: var(--emerald-950); color: #fff;
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--emerald-500);
+  display: flex; align-items: center; gap: 10px;
+}
+.toast.error { border-left-color: #EF4444; background: #450A0A; }
+.toast.warn  { border-left-color: #F59E0B; background: #451A03; }
+
+.loading-overlay {
+  position: fixed; inset: 0; z-index: 130;
+  background: rgba(5,38,26,0.52);
+  display: none; place-items: center; color: #fff;
+}
+.loading-overlay.open { display: grid; }
+.loading-box {
+  background: var(--emerald-950); padding: 20px 26px; border-radius: 14px;
+  display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 14px;
+  box-shadow: var(--shadow-lg);
+}
+.spinner {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.22); border-top-color: var(--emerald-500);
+  animation: spin 0.75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 110;
+  background: rgba(5,20,14,0.9); display: none; place-items: center; padding: 20px;
+}
+.lightbox.open { display: grid; }
+.lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 10px; }
+.lightbox-close {
+  position: fixed; top: 16px; right: 16px; width: 42px; height: 42px;
+  border-radius: 50%; background: #fff; color: var(--emerald-950);
+  font-size: 22px; display: grid; place-items: center;
+}
+
+.empty-state {
+  text-align: center; padding: 48px 20px; background: #fff;
+  border: 1.5px dashed var(--line-2); border-radius: var(--radius-lg);
+}
+.empty-state h3 { font-size: 17px; color: var(--emerald-900); margin-bottom: 6px; }
+.empty-state p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+
+.sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.sub-tab {
+  min-height: 36px; padding: 0 13px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600;
+  background: #fff; border: 1px solid var(--line-2); color: var(--muted);
+}
+.sub-tab.active { background: var(--emerald-900); border-color: var(--emerald-900); color: #fff; }
+
+.hidden { display: none !important; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-12 { margin-bottom: 12px; }
+.flex { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.text-muted { color: var(--muted); font-size: 13px; }
+.text-sm { font-size: 12.5px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-wrap { margin-left: 0; }
+  .menu-btn { display: grid; }
+  .content { padding: 16px 14px 40px; }
+  .topbar { padding: 0 14px; }
+}
+@media (max-width: 640px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-grid { grid-template-columns: 1fr; }
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .col-span-2 { grid-column: span 1; }
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal { width: 100%; max-height: 94svh; border-radius: 20px 20px 0 0; }
+  .topbar-actions .hide-sm { display: none; }
+}
+@media print {
+  .sidebar, .topbar, .tabs, .toolbar, .btn, .sp-toolbar, .toast-wrap { display: none !important; }
+  .main-wrap { margin-left: 0; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+<div class="app">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menu utama">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5Z"/>
+          <path d="M9 21v-7h6v7"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>D'VILLA</strong>
+        <span>Property Management System</span>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Menu Utama</div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-nav="dashboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard Utama</span>
+      </button>
+      <button class="nav-item" data-nav="project" id="navProjectBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 11h1M14 11h1M9 15h1M14 15h1"/></svg>
+        <span>Detail Proyek</span>
+      </button>
+      <button class="nav-item" data-nav="reports" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+        <span>Statistik &amp; Laporan</span>
+      </button>
+      <button class="nav-item" data-nav="backup" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Backup &amp; Restore</span>
+      </button>
+    </nav>
+
+    <div class="nav-group-label" style="margin-top:10px">Proyek Aktif</div>
+    <nav class="nav-list" id="sidebarProjects" style="overflow-y:auto;max-height:240px"></nav>
+
+    <div class="sidebar-footer">
+      <div class="db-pill"><i></i><span>IndexedDB Lokal Aktif</span></div>
+      <div>Data tersimpan otomatis di perangkat Anda. Mode offline siap pakai.</div>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka navigasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1 id="topTitle">Dashboard Utama</h1>
+        <p id="topSub">D'VILLA – Property &amp; Housing Management System</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm hide-sm" id="topExportCsv" type="button">Export CSV</button>
+        <button class="btn btn-primary btn-sm" id="topAddProject" type="button">+ Perumahan</button>
+      </div>
+    </header>
+
+    <main class="content" id="viewRoot" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Modal Project Form -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="projectModalTitle">Tambah Perumahan Baru</h3>
+        <p>Setiap proyek memiliki data siteplan, kavling, dan direksi terpisah.</p>
+      </div>
+      <button class="btn btn-ghost btn-icon" id="projectModalClose" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <form class="modal-body" id="projectForm">
+      <input type="hidden" id="pfId" />
+      <div class="fieldset-card">
+        <h4><span class="fieldset-tag">1</span>Informasi Proyek Perumahan</h4>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pfName">Nama Perumahan *</label>
+            <input id="pfName" required placeholder="Contoh: D'Villa Boyolali" />
+          </div>
+          <div class="field">
+            <label for="pfLocation">Lokasi Perumahan *</label>
+            <input id="pfLocation" required placeholder="Contoh: Boyolali, Jawa Tengah" />
+          </div>
+          <div class="field">
+            <label for="pfStart">Tanggal Mulai Proyek</label>
+            <input id="pfStart" type="date" />
+          </div>
+          <div class="field">
+            <label for="pfSiteplanFile">Upload Gambar Siteplan</label>
+            <input id="pfSiteplanFile" type="file" accept="image/*" />
+            <span class="field-hint">Opsional. Dapat di-upload atau diganti nanti di halaman siteplan.</span>
+          </div>
+          <div class="field col-span-2">
+            <label for="pfDesc">Deskripsi Proyek</label>
+            <textarea id="pfDesc" placeholder="Deskripsi singkat konsep hunian, akses, dan keunggulan kawasan..."></textarea>
+          </div>
+          <div class="field col-span-2">
+            <label for="pfNotes">Informasi Tambahan</label>
+            <textarea id="pfNotes" placeholder="Nomor kontak marketing, catatan teknis, dll."></textarea>
+          </div>
+        </div>
+        <div id="pfPreviewWrap" class="mt-12 hidden">
+          <div class="text-sm text-muted mb-12">Pratinjau Siteplan:</div>
+          <img id="pfPreviewImg" alt="Pratinjau siteplan" style="max-height:180px;border-radius:10px;border:1px solid var(--line)" />
+        </div>
+      </div>
+    </form>
+    <div class="modal-foot">
+      <span class="text-muted text-sm">Data disimpan permanen di IndexedDB</span>
+      <div class="modal-foot-right">
+        <button class="btn btn-secondary" id="projectModalCancel" type="button">Batal</button>
+        <button class="btn btn-primary" id="projectModalSave" type="button">Simpan Proyek</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Lot / Consumer Detail (Sections A-F) -->
+<div class="modal-backdrop" id="lotModal" role="dialog" aria-modal="true" aria-labelledby="lotModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="lotModalTitle">Detail Kavling</h3>
+        <p id="lotModalSub">Identitas konsumen, pembayaran, KPR, progres pembangunan &amp; serah terima.</p>
+      </div>
+      <button class="btn btn-ghost btn-icon" id="lotCloseX" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <form class="modal-body" id="lotForm">
+      <input type="hidden" id="lfId" />
+
+      <!-- F. Status Kavling & Kode -->
+      <div class="fieldset-card">
+        <h4><span class="fieldset-tag">F</span>Kode &amp; Status Kavling</h4>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="lfCode">Kode Kavling *</label>
+            <input id="lfCode" required placeholder="A.01" />
+          </div>
+          <div class="field">
+            <label for="lfStatus">Status Kavling *</label>
+            <select id="lfStatus">
+              <option value="TS">TS – Tersedia</option>
+              <option value="BK">BK – Booking</option>
+              <option value="KPR">KPR – Proses KPR</option>
+              <option value="TJ">TJ – Terjual</option>
+              <option value="ST">ST – Serah Terima</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lfUnitType">Tipe Unit</label>
+            <input id="lfUnitType" placeholder="Tipe 36 / 72" />
+          </div>
+        </div>
+      </div>
+
+      <!-- A. Identitas Konsumen -->
+      <div class="fieldset-card">
+        <h4><span class="fieldset-tag">A</span>Identitas Konsumen</h4>
+        <div class="form-grid">
+          <div class="field">
+            <label for="lfName">Nama Lengkap Konsumen</label>
+            <input id="lfName" placeholder="Nama sesuai KTP" />
+          </div>
+          <div class="field">
+            <label for="lfNik">NIK / Nomor KTP</label>
+            <input id="lfNik" inputmode="numeric" maxlength="16" placeholder="16 digit NIK" />
+          </div>
+          <div class="field">
+            <label for="lfPhone">Nomor HP</label>
+            <input id="lfPhone" inputmode="tel" placeholder="08xx-xxxx-xxxx" />
+          </div>
+          <div class="field">
+            <label for="lfWa">Nomor WhatsApp</label>
+            <input id="lfWa" inputmode="tel" placeholder="08xx-xxxx-xxxx" />
+          </div>
+          <div class="field">
+            <label for="lfJob">Pekerjaan</label>
+            <input id="lfJob" placeholder="Contoh: Pegawai Swasta / ASN" />
+          </div>
+          <div class="field">
+            <label for="lfMarketing">Nama Marketing yang Menangani</label>
+            <input id="lfMarketing" placeholder="Nama marketing" />
+          </div>
+          <div class="field col-span-2">
+            <label for="lfAddress">Alamat Lengkap</label>
+            <textarea id="lfAddress" placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan, Kota"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Booking dan Pembayaran -->
+      <div class="fieldset-card">
+        <h4><span class="fieldset-tag">B</span>Booking &amp; Pembayaran</h4>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="lfBookDate">Tanggal Booking</label>
+            <input id="lfBookDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="lfMethod">Metode Pembayaran</label>
+            <select id="lfMethod">
+              <option value="KPR Bank BRI">KPR Bank BRI</option>
+              <option value="KPR Bank BNI">KPR Bank BNI</option>
+              <option value="KPR Bank Mandiri">KPR Bank Mandiri</option>
+              <option value="KPR Bank Lainnya">KPR Bank Lainnya</option>
+              <option value="Cash Bertahap">Cash Bertahap</option>
+              <option value="Cash Keras">Cash Keras</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lfPrice">Harga Jual Rumah (Rp)</label>
+            <input id="lfPrice" type="number" min="0" step="100000" placeholder="0" class="tabular" />
+          </div>
+          <div class="field">
+            <label for="lfFee">Booking Fee (Rp)</label>
+            <input id="lfFee" type="number" min="0" step="100000" placeholder="0" class="tabular" />
+          </div>
+          <div class="field">
+            <label for="lfDp">Uang Muka / DP (Rp)</label>
+            <input id="lfDp" type="number" min="0" step="100000" placeholder="0" class="tabular" />
+          </div>
+          <div class="field">
+            <label for="lfRemain">Sisa Pembayaran (Otomatis)</label>
+            <input id="lfRemain" readonly class="field-calc tabular" value="Rp 0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- C. KPR dan Legalitas -->
+      <div class="fieldset-card">
+        <h4><span class="fieldset-tag">C</span>KPR &amp; Legalitas</h4>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="lfSp3k">Status SP3K</label>
+            <select id="lfSp3k">
+              <option value="Belum Ada">Belum Ada</option>
+              <option value="Proses">Proses</option>
+              <option value="Terbit">Terbit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lfKprDate">Tanggal Pengajuan KPR</label>
+            <input id="lfKprDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="lfBankStatus">Status Persetujuan Bank</label>
+            <select id="lfBankStatus">
+              <option value="Belum Diajukan">Belum Diajukan</option>
+              <option value="Analisis">Analisis</option>
+              <option value="Disetujui">Disetujui</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lfAkadDate">Tanggal Akad</label>
+            <input id="lfAkadDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="lfCertStatus">Status Sertifikat</label>
+            <select id="lfCertStatus">
+              <option value="Belum Pecah">Belum Pecah</option>
+              <option value="Proses Pecah">Proses Pecah</option>
+              <option value="SHGB">SHGB</option>
+              <option value="SHM">SHM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lfImbStatus">Status IMB / PBG</label>
+            <select id="lfImbStatus">
+              <option value="Belum Terbit">Belum Terbit</option>
+              <option value="Proses">Proses</option>
+              <option value="Terbit">Terbit</option>
+            </select>
+          </div>
+          <div class="field col-span-2" style="grid-column:1 / -1">
+            <label for="lfDocNote">Catatan Dokumen yang Belum Lengkap</label>
+            <textarea id="lfDocNote" placeholder="Contoh: Slip gaji 3 bulan terakhir, NPWP, surat keterangan kerja..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- D. Progres Pembangunan Unit -->
+      <div class="fieldset-card">
+        <h4><span class="fieldset-tag">D</span>Progres Pembangunan Unit</h4>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="lfBuildPct">Persentase Progres (<span id="lfBuildPctLbl">0%</span>)</label>
+            <input id="lfBuildPct" type="range" min="0" max="100" step="1" value="0" style="padding:0;min-height:36px" />
+          </div>
+          <div class="field">
+            <label for="lfBuildStage">Tahapan Pembangunan</label>
+            <select id="lfBuildStage">
+              <option value="Belum Dimulai">Belum Dimulai</option>
+              <option value="Pematangan lahan">Pematangan lahan</option>
+              <option value="Pondasi">Pondasi</option>
+              <option value="Struktur bangunan">Struktur bangunan</option>
+              <option value="Dinding">Dinding</option>
+              <option value="Atap">Atap</option>
+              <option value="Plester dan acian">Plester dan acian</option>
+              <option value="Instalasi listrik">Instalasi listrik</option>
+              <option value="Pengecatan">Pengecatan</option>
+              <option value="Finishing">Finishing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lfBuildStart">Tanggal Mulai</label>
+            <input id="lfBuildStart" type="date" />
+          </div>
+          <div class="field">
+            <label for="lfBuildTarget">Target Selesai</label>
+            <input id="lfBuildTarget" type="date" />
+          </div>
+          <div class="field col-span-2">
+            <label for="lfBuildPhoto">Upload Dokumentasi Foto Pembangunan</label>
+            <input id="lfBuildPhoto" type="file" accept="image/*" multiple />
+          </div>
+        </div>
+        <div class="progress-track mt-12"><div class="progress-fill" id="lfBuildBar" style="width:0%"></div></div>
+        <div class="photo-grid" id="lfBuildPhotos"></div>
+      </div>
+
+      <!-- E. Serah Terima Rumah -->
+      <div class="fieldset-card">
+        <h4><span class="fieldset-tag">E</span>Serah Terima Rumah</h4>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="lfBastStatus">Status BAST</label>
+            <select id="lfBastStatus">
+              <option value="Belum BAST">Belum BAST</option>
+              <option value="Dijadwalkan">Dijadwalkan</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lfHandoverDate">Tanggal Serah Terima</label>
+            <input id="lfHandoverDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="lfKeyStatus">Status Kunci Rumah</label>
+            <select id="lfKeyStatus">
+              <option value="Di Perusahaan">Di Perusahaan</option>
+              <option value="Diserahkan ke Konsumen">Diserahkan ke Konsumen</option>
+            </select>
+          </div>
+          <div class="field col-span-2" style="grid-column:1 / -1">
+            <label for="lfHandoverNote">Catatan Serah Terima</label>
+            <textarea id="lfHandoverNote" placeholder="Catatan kondisi rumah, kelengkapan kunci, meter listrik/air..."></textarea>
+          </div>
+          <div class="field col-span-2" style="grid-column:1 / -1">
+            <label for="lfHandoverPhoto">Upload Dokumentasi Foto Serah Terima</label>
+            <input id="lfHandoverPhoto" type="file" accept="image/*" multiple />
+          </div>
+        </div>
+        <div class="photo-grid" id="lfHandoverPhotos"></div>
+      </div>
+    </form>
+    <div class="modal-foot">
+      <button class="btn btn-danger btn-sm" id="lotDeleteBtn" type="button">Hapus Kavling</button>
+      <div class="modal-foot-right">
+        <button class="btn btn-secondary btn-sm" id="lotEditBtn" type="button">Edit Data</button>
+        <button class="btn btn-secondary btn-sm" id="lotCloseBtn" type="button">Tutup Detail</button>
+        <button class="btn btn-primary btn-sm" id="lotSaveBtn" type="button">Simpan Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox & Loading & Toast -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup pratinjau">×</button>
+  <img id="lightboxImg" alt="Pratinjau" />
+</div>
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box"><span class="spinner"></span><span id="loadingText">Memproses gambar…</span></div>
+</div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================================================================
+     1. CONSTANTS & HELPERS
+     ================================================================ */
+  const DB_NAME = 'dvilla_pms_v1';
+  const DB_VER = 1;
+  const STATUS_META = {
+    TS:  { label: 'Tersedia',     color: '#10B981' },
+    BK:  { label: 'Booking',      color: '#F59E0B' },
+    KPR: { label: 'Proses KPR',   color: '#2563EB' },
+    TJ:  { label: 'Terjual',      color: '#EF4444' },
+    ST:  { label: 'Serah Terima', color: '#0B4D35' },
+  };
+  const BUILD_STAGES = [
+    'Belum Dimulai','Pematangan lahan','Pondasi','Struktur bangunan','Dinding',
+    'Atap','Plester dan acian','Instalasi listrik','Pengecatan','Finishing'
+  ];
+  const PERMIT_DEFAULTS = [
+    { key: 'imb',  label: 'IMB Induk',                    status: 'Proses',  cost: 0, note: '' },
+    { key: 'pbg',  label: 'PBG',                          status: 'Proses',  cost: 0, note: '' },
+    { key: 'sert', label: 'Sertifikat Induk',             status: 'Selesai', cost: 0, note: '' },
+    { key: 'amd',  label: 'AMDAL / Dokumen Lingkungan',   status: 'Proses',  cost: 0, note: '' },
+    { key: 'lain', label: 'Biaya Perizinan Lainnya',      status: 'Belum',   cost: 0, note: '' },
+  ];
+  const COST_DEFAULTS = [
+    { key: 'lahan',     label: 'Harga Pembelian Lahan',       amount: 0 },
+    { key: 'pematangan',label: 'Biaya Pematangan Lahan',      amount: 0 },
+    { key: 'cutfill',   label: 'Biaya Cut and Fill',          amount: 0 },
+    { key: 'jalan',     label: 'Biaya Pembangunan Jalan',     amount: 0 },
+    { key: 'drainase',  label: 'Biaya Drainase',              amount: 0 },
+    { key: 'fasum',     label: 'Biaya Fasilitas Umum',        amount: 0 },
+    { key: 'unit',      label: 'Biaya Pembangunan Setiap Unit', amount: 0 },
+    { key: 'ops',       label: 'Biaya Operasional Lainnya',   amount: 0 },
+  ];
+  const FASUM_DEFAULTS = [
+    { key: 'pematangan', label: 'Pematangan lahan',        pct: 0 },
+    { key: 'jalan',      label: 'Pembangunan jalan',       pct: 0 },
+    { key: 'drainase',   label: 'Drainase',                pct: 0 },
+    { key: 'gerbang',    label: 'Gerbang perumahan',       pct: 0 },
+    { key: 'taman',      label: 'Taman',                   pct: 0 },
+    { key: 'lain',       label: 'Fasilitas umum lainnya',  pct: 0 },
+  ];
+  const DOC_CATS = ['Foto pembangunan', 'Foto fasilitas umum', 'Foto perizinan', 'Foto kondisi lapangan', 'Dokumen pendukung'];
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const uid = (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const rp = n => 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+
+  function toast(msg, type = 'ok') {
+    const el = document.createElement('div');
+    el.className = 'toast' + (type === 'error' ? ' error' : type === 'warn' ? ' warn' : '');
+    el.textContent = msg;
+    $('#toastWrap').appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all .2s'; setTimeout(() => el.remove(), 220); }, 2900);
+  }
+  function setLoading(show, text = 'Memproses gambar…') {
+    $('#loadingText').textContent = text;
+    $('#loadingOverlay').classList.toggle('open', show);
+  }
+
+  /* Simple local password hashing (non-server) */
+  function simpleHash(str) {
+    let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+
+  /* Compress image to keep IndexedDB fast & backup files reasonable */
+  function readImageFile(file, maxDim = 1600, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      if (!file.type.startsWith('image/')) {
+        const fr = new FileReader();
+        fr.onload = () => resolve({ dataUrl: fr.result, mime: file.type || 'application/octet-stream', name: file.name });
+        fr.onerror = () => reject(new Error('Gagal membaca dokumen'));
+        fr.readAsDataURL(file);
+        return;
+      }
+      const fr = new FileReader();
+      fr.onerror = () => reject(new Error('Gagal membaca gambar'));
+      fr.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+        img.onload = () => {
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            const s = maxDim / Math.max(w, h);
+            w = Math.round(w * s); h = Math.round(h * s);
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const mime = file.type === 'image/png' && file.size < 450000 ? 'image/png' : 'image/jpeg';
+          resolve({ dataUrl: c.toDataURL(mime, quality), mime, name: file.name });
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  /* Sample SVG Siteplan for first-time demo */
+  function makeSampleSiteplanUrl() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+      <rect width="1200" height="720" fill="#EDF3EF"/>
+      <rect x="30" y="30" width="1140" height="660" rx="18" fill="#E3ECE6" stroke="#0B4D35" stroke-width="4"/>
+      <rect x="70" y="310" width="1060" height="100" rx="8" fill="#CBD5D0"/>
+      <line x1="90" y1="360" x2="1110" y2="360" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="28 20"/>
+      <text x="600" y="352" text-anchor="middle" fill="#33413B" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">JALAN UTAMA PERUMAHAN (ROW 8M)</text>
+      <rect x="520" y="42" width="160" height="58" rx="10" fill="#0B4D35"/>
+      <text x="600" y="77" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="16" font-weight="700">GERBANG UTAMA</text>
+      <!-- Block A -->
+      <rect x="110" y="128" width="190" height="155" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="320" y="128" width="190" height="155" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="530" y="128" width="190" height="155" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="740" y="128" width="190" height="155" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="950" y="128" width="140" height="155" rx="10" fill="#BCE3CF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <text x="1020" y="210" text-anchor="middle" fill="#083A28" font-family="Arial,sans-serif" font-size="14" font-weight="700">TAMAN &amp;</text>
+      <text x="1020" y="230" text-anchor="middle" fill="#083A28" font-family="Arial,sans-serif" font-size="14" font-weight="700">FASUM</text>
+      <!-- Block B -->
+      <rect x="110" y="440" width="190" height="175" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="320" y="440" width="190" height="175" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="530" y="440" width="190" height="175" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="740" y="440" width="190" height="175" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <rect x="950" y="440" width="140" height="175" rx="8" fill="#FFFFFF" stroke="#0F6B4A" stroke-width="2.5"/>
+      <text x="60" y="210" text-anchor="middle" fill="#0B4D35" font-family="Arial,sans-serif" font-size="22" font-weight="700" transform="rotate(-90 60 210)">BLOK A</text>
+      <text x="60" y="530" text-anchor="middle" fill="#0B4D35" font-family="Arial,sans-serif" font-size="22" font-weight="700" transform="rotate(-90 60 530)">BLOK B</text>
+      <text x="600" y="662" text-anchor="middle" fill="#5A6862" font-family="Arial,sans-serif" font-size="14">SITEPLAN CONTOH — D'VILLA BOYOLALI (Dapat diganti dengan gambar denah asli)</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  /* ================================================================
+     2. INDEXEDDB WRAPPER
+     ================================================================ */
+  let db = null;
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = e => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains('projects')) d.createObjectStore('projects', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('lots')) {
+          const s = d.createObjectStore('lots', { keyPath: 'id' });
+          s.createIndex('projectId', 'projectId', { unique: false });
+        }
+        if (!d.objectStoreNames.contains('images')) {
+          const s = d.createObjectStore('images', { keyPath: 'id' });
+          s.createIndex('projectId', 'projectId', { unique: false });
+        }
+        if (!d.objectStoreNames.contains('directors')) d.createObjectStore('directors', { keyPath: 'projectId' });
+        if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('Gagal membuka IndexedDB'));
+    });
+  }
+  const dbOp = (store, mode, fn) => new Promise((resolve, reject) => {
+    const tx = db.transaction(store, mode);
+    const req = fn(tx.objectStore(store));
+    tx.oncomplete = () => resolve(req && 'result' in req ? req.result : undefined);
+    tx.onerror = () => reject(tx.error || new Error('Operasi database gagal'));
+  });
+  const dbAll = store => dbOp(store, 'readonly', s => s.getAll());
+  const dbGet = (store, key) => dbOp(store, 'readonly', s => s.get(key));
+  const dbPut = (store, val) => dbOp(store, 'readwrite', s => s.put(val));
+  const dbDel = (store, key) => dbOp(store, 'readwrite', s => s.delete(key));
+  const dbClear = store => dbOp(store, 'readwrite', s => s.clear());
+  const dbByIndex = (store, idx, val) => dbOp(store, 'readonly', s => s.index(idx).getAll(val));
+
+  /* ================================================================
+     3. APP STATE
+     ================================================================ */
+  const state = {
+    view: 'dashboard',       // dashboard | project | reports | backup
+    projectTab: 'siteplan',  // overview | siteplan | lots | director
+    directorTab: 'permits',  // permits | costs | fasum | units | docs
+    activeProjectId: localStorage.getItem('dvilla_last_project') || null,
+    searchProject: '',
+    lotFilterStatus: 'ALL',
+    lotSearch: '',
+    siteplanMode: 'view',    // view | add | move | delete
+    siteplanFilter: 'ALL',
+    zoom: 1, panX: 0, panY: 0,
+    selectedLotId: null,
+    directorUnlocked: false,
+    reportProject: 'ALL',
+    reportPeriod: 'ALL',
+    projects: [],
+    lots: [],
+    images: [],
+    directors: [],
+    lotDirty: false,
+    lotReadOnly: false,
+    projectTempSiteplan: null,
+  };
+
+  async function refreshCache() {
+    const [projects, lots, images, directors] = await Promise.all([
+      dbAll('projects'), dbAll('lots'), dbAll('images'), dbAll('directors')
+    ]);
+    state.projects = projects.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.lots = lots;
+    state.images = images;
+    state.directors = directors;
+    if (state.activeProjectId && !state.projects.some(p => p.id === state.activeProjectId)) {
+      state.activeProjectId = state.projects[0]?.id || null;
+      if (state.activeProjectId) localStorage.setItem('dvilla_last_project', state.activeProjectId);
+      else localStorage.removeItem('dvilla_last_project');
+    }
+    if (!state.activeProjectId && state.projects[0]) {
+      state.activeProjectId = state.projects[0].id;
+    }
+  }
+
+  function defaultDirectorData(projectId) {
+    return {
+      projectId,
+      permits: PERMIT_DEFAULTS.map(p => ({ ...p })),
+      costs: COST_DEFAULTS.map(c => ({ ...c })),
+      fasum: FASUM_DEFAULTS.map(f => ({ ...f })),
+      updatedAt: Date.now(),
+    };
+  }
+
+  async function getOrCreateDirector(projectId) {
+    let d = state.directors.find(x => x.projectId === projectId);
+    if (!d) {
+      d = defaultDirectorData(projectId);
+      await dbPut('directors', d);
+      state.directors.push(d);
+    }
+    return d;
+  }
+
+  async function ensureSeedData() {
+    const seeded = await dbGet('settings', 'seeded_v1');
+    if (seeded) return;
+    const pass = await dbGet('settings', 'director_pass');
+    if (!pass) await dbPut('settings', { key: 'director_pass', value: simpleHash('1234') });
+
+    const pid = uid('prj');
+    await dbPut('projects', {
+      id: pid,
+      name: "D'Villa Boyolali",
+      location: 'Boyolali, Jawa Tengah',
+      description: 'Proyek perumahan modern dengan lingkungan asri, akses jalan utama strategis, dan legalitas jelas.',
+      startDate: '2026-01-15',
+      notes: 'Data contoh awal. Anda dapat mengedit atau menghapus proyek ini kapan saja.',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+    await dbPut('images', {
+      id: uid('img'), projectId: pid, kind: 'siteplan', refId: pid,
+      name: 'siteplan-contoh.svg', mime: 'image/svg+xml', dataUrl: makeSampleSiteplanUrl(), createdAt: Date.now(),
+    });
+    const sampleLots = [
+      { code: 'A.01', x: 17.1, y: 28.5, status: 'TS', unitType: 'Tipe 36/72', price: 385000000, pct: 100, stage: 'Finishing', consumer: {} },
+      { code: 'A.02', x: 34.6, y: 28.5, status: 'BK', unitType: 'Tipe 36/72', price: 385000000, fee: 5000000, dp: 20000000, pct: 60, stage: 'Atap', consumer: { name: 'Rina Wijaya', phone: '0812-3456-7890', wa: '0812-3456-7890', marketing: 'Budi' } },
+      { code: 'A.03', x: 52.1, y: 28.5, status: 'KPR', unitType: 'Tipe 45/90', price: 465000000, fee: 5000000, dp: 46500000, pct: 45, stage: 'Dinding', method: 'KPR Bank Mandiri', consumer: { name: 'Andi Pratama', phone: '0813-2222-3333', wa: '0813-2222-3333', marketing: 'Siti' } },
+      { code: 'A.04', x: 69.6, y: 28.5, status: 'TJ', unitType: 'Tipe 54/105', price: 575000000, fee: 10000000, dp: 115000000, pct: 85, stage: 'Pengecatan', method: 'Cash Bertahap', consumer: { name: 'Dimas Wibowo', phone: '0815-4444-5555', wa: '0815-4444-5555', marketing: 'Budi' } },
+      { code: 'B.01', x: 17.1, y: 73.2, status: 'ST', unitType: 'Tipe 45/90', price: 465000000, fee: 5000000, dp: 460000000, pct: 100, stage: 'Finishing', method: 'Cash Keras', consumer: { name: 'Ratna Sari', phone: '0817-6666-7777', wa: '0817-6666-7777', marketing: 'Siti' } },
+      { code: 'B.02', x: 34.6, y: 73.2, status: 'TS', unitType: 'Tipe 45/90', price: 465000000, pct: 20, stage: 'Pondasi', consumer: {} },
+    ];
+    for (const s of sampleLots) {
+      await dbPut('lots', {
+        id: uid('lot'),
+        projectId: pid,
+        code: s.code,
+        unitType: s.unitType,
+        x: s.x, y: s.y,
+        status: s.status,
+        consumer: { name: '', nik: '', phone: '', wa: '', address: '', job: '', marketing: '', ...s.consumer },
+        booking: {
+          date: s.status === 'TS' ? '' : '2026-02-10',
+          price: s.price || 0,
+          fee: s.fee || 0,
+          dp: s.dp || 0,
+          method: s.method || 'KPR Bank BRI',
+        },
+        kpr: { sp3k: 'Belum Ada', submitDate: '', bankStatus: 'Belum Diajukan', akadDate: '', certStatus: 'Proses Pecah', imbStatus: 'Proses', docNote: '' },
+        build: { pct: s.pct || 0, stage: s.stage || 'Belum Dimulai', startDate: '', targetDate: '' },
+        handover: { bastStatus: s.status === 'ST' ? 'Selesai' : 'Belum BAST', date: s.status === 'ST' ? '2026-06-12' : '', keyStatus: s.status === 'ST' ? 'Diserahkan ke Konsumen' : 'Di Perusahaan', note: '' },
+        updatedAt: Date.now(),
+      });
+    }
+    const dir = defaultDirectorData(pid);
+    dir.costs[0].amount = 2400000000;
+    dir.costs[1].amount = 350000000;
+    dir.costs[3].amount = 420000000;
+    dir.fasum[0].pct = 100; dir.fasum[1].pct = 75; dir.fasum[2].pct = 60; dir.fasum[3].pct = 90; dir.fasum[4].pct = 40;
+    await dbPut('directors', dir);
+    await dbPut('settings', { key: 'seeded_v1', value: true });
+  }
+
+  /* ================================================================
+     4. COMPUTED STATS
+     ================================================================ */
+  function projectLots(pid) { return state.lots.filter(l => l.projectId === pid); }
+  function siteplanImg(pid) { return state.images.find(im => im.projectId === pid && im.kind === 'siteplan') || null; }
+  function countStatuses(lots) {
+    const c = { total: lots.length, TS: 0, BK: 0, KPR: 0, TJ: 0, ST: 0, sales: 0, fee: 0, dp: 0, remain: 0 };
+    for (const l of lots) {
+      if (c[l.status] !== undefined) c[l.status]++;
+      const p = Number(l.booking?.price) || 0;
+      const f = Number(l.booking?.fee) || 0;
+      const d = Number(l.booking?.dp) || 0;
+      if (l.status !== 'TS') {
+        c.sales += p;
+        c.fee += f;
+        c.dp += d;
+        c.remain += Math.max(0, p - f - d);
+      }
+    }
+    return c;
+  }
+
+  /* ================================================================
+     5. NAVIGATION & SIDEBAR
+     ================================================================ */
+  function updateSidebar() {
+    $$('.nav-item[data-nav]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.nav === state.view);
+    });
+    const projBtn = $('#navProjectBtn');
+    projBtn.disabled = !state.activeProjectId;
+
+    const list = $('#sidebarProjects');
+    if (!state.projects.length) {
+      list.innerHTML = `<div style="padding:8px 12px;font-size:12px;color:rgba(255,255,255,0.45)">Belum ada proyek</div>`;
+      return;
+    }
+    list.innerHTML = state.projects.map(p => {
+      const cnt = projectLots(p.id).length;
+      const active = state.view === 'project' && state.activeProjectId === p.id;
+      return `<button class="nav-item${active ? ' active' : ''}" type="button" data-open-project="${esc(p.id)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span>
+        <span class="nav-badge tabular">${cnt}</span>
+      </button>`;
+    }).join('');
+    list.querySelectorAll('[data-open-project]').forEach(b => b.addEventListener('click', () => {
+      openProject(b.dataset.openProject, 'siteplan');
+      closeMobileSidebar();
+    }));
+  }
+
+  function closeMobileSidebar() {
+    $('#sidebar').classList.remove('open');
+    $('#sidebarBackdrop').classList.remove('open');
+  }
+  $('#menuBtn').addEventListener('click', () => {
+    $('#sidebar').classList.toggle('open');
+    $('#sidebarBackdrop').classList.toggle('open');
+  });
+  $('#sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+  $$('.nav-item[data-nav]').forEach(btn => btn.addEventListener('click', () => {
+    const target = btn.dataset.nav;
+    if (target === 'project' && !state.activeProjectId) return;
+    state.view = target;
+    closeMobileSidebar();
+    render();
+  }));
+  $('#topAddProject').addEventListener('click', () => openProjectModal(null));
+  $('#topExportCsv').addEventListener('click', exportCsvReport);
+
+  function openProject(pid, tab = 'siteplan') {
+    state.activeProjectId = pid;
+    localStorage.setItem('dvilla_last_project', pid);
+    state.view = 'project';
+    state.projectTab = tab;
+    state.zoom = 1; state.panX = 0; state.panY = 0;
+    state.siteplanMode = 'view';
+    state.siteplanFilter = 'ALL';
+    state.directorUnlocked = false;
+    render();
+  }
+
+  /* ================================================================
+     6. RENDER ROUTER
+     ================================================================ */
+  function render() {
+    updateSidebar();
+    const root = $('#viewRoot');
+    if (state.view === 'dashboard') {
+      $('#topTitle').textContent = 'Dashboard Utama';
+      $('#topSub').textContent = "D'VILLA – Property & Housing Management System";
+      renderDashboard(root);
+    } else if (state.view === 'project') {
+      const p = state.projects.find(x => x.id === state.activeProjectId);
+      if (!p) { state.view = 'dashboard'; render(); return; }
+      $('#topTitle').textContent = p.name;
+      $('#topSub').textContent = p.location || 'Detail proyek perumahan';
+      renderProjectView(root, p);
+    } else if (state.view === 'reports') {
+      $('#topTitle').textContent = 'Statistik & Laporan';
+      $('#topSub').textContent = 'Ringkasan penjualan, pembayaran, dan status unit lintas proyek';
+      renderReportsView(root);
+    } else if (state.view === 'backup') {
+      $('#topTitle').textContent = 'Backup & Restore Data';
+      $('#topSub').textContent = 'Kelola cadangan lokal IndexedDB termasuk gambar & dokumen';
+      renderBackupView(root);
+    }
+  }
+
+  /* ================================================================
+     7. VIEW: DASHBOARD UTAMA
+     ================================================================ */
+  function renderDashboard(root) {
+    const allStats = countStatuses(state.lots);
+    const filtered = state.projects.filter(p =>
+      (p.name + ' ' + (p.location || '')).toLowerCase().includes(state.searchProject.trim().toLowerCase())
+    );
+    root.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-card accent">
+          <span class="kpi-label">Total Proyek</span>
+          <strong class="kpi-value">${state.projects.length}</strong>
+          <span class="kpi-sub" style="color:rgba(255,255,255,.72)">Perumahan terdaftar</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Unit</span>
+          <strong class="kpi-value">${allStats.total}</strong>
+          <span class="kpi-sub">Semua proyek</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label"><i class="kpi-dot" style="background:var(--st-ts)"></i>Tersedia (TS)</span>
+          <strong class="kpi-value">${allStats.TS}</strong>
+          <span class="kpi-sub">Siap dipasarkan</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label"><i class="kpi-dot" style="background:var(--st-bk)"></i>Booking (BK)</span>
+          <strong class="kpi-value">${allStats.BK}</strong>
+          <span class="kpi-sub">Proses KPR: ${allStats.KPR}</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label"><i class="kpi-dot" style="background:var(--st-tj)"></i>Terjual (TJ)</span>
+          <strong class="kpi-value">${allStats.TJ}</strong>
+          <span class="kpi-sub">Sudah akad/lunas</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label"><i class="kpi-dot" style="background:var(--st-st)"></i>Serah Terima</span>
+          <strong class="kpi-value">${allStats.ST}</strong>
+          <span class="kpi-sub">Unit selesai BAST</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Daftar Proyek Perumahan</h2>
+          <p>Pilih proyek untuk membuka siteplan interaktif, kavling, dan laporan direksi.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="dashSearch" type="search" value="${esc(state.searchProject)}" placeholder="Cari berdasarkan nama atau lokasi perumahan…" />
+        </div>
+        <button class="btn btn-primary" id="dashAddBtn" type="button">+ Tambah Perumahan Baru</button>
+      </div>
+
+      ${filtered.length ? `<div class="project-grid">
+        ${filtered.map(p => {
+          const s = countStatuses(projectLots(p.id));
+          const thumb = siteplanImg(p.id);
+          return `<article class="project-card">
+            <div class="project-thumb">
+              ${thumb ? `<img src="${thumb.dataUrl}" alt="Siteplan ${esc(p.name)}" />`
+                      : `<div class="project-thumb-empty">Belum ada gambar siteplan</div>`}
+              <span class="project-chip tabular">${s.total} Kavling</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h3>${esc(p.name)}</h3>
+                <div class="project-loc">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  ${esc(p.location || '—')}
+                </div>
+              </div>
+              <div class="project-stats">
+                <div class="p-stat"><strong>${s.total}</strong><span>Total</span></div>
+                <div class="p-stat"><strong style="color:var(--st-ts)">${s.TS}</strong><span>TS</span></div>
+                <div class="p-stat"><strong style="color:var(--warn)">${s.BK + s.KPR}</strong><span>BK/KPR</span></div>
+                <div class="p-stat"><strong style="color:var(--st-tj)">${s.TJ + s.ST}</strong><span>TJ/ST</span></div>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-p-open="${esc(p.id)}">Buka Detail</button>
+                <button class="btn btn-secondary btn-sm btn-icon" type="button" title="Edit proyek" aria-label="Edit ${esc(p.name)}" data-p-edit="${esc(p.id)}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+                <button class="btn btn-danger btn-sm btn-icon" type="button" title="Hapus proyek" aria-label="Hapus ${esc(p.name)}" data-p-del="${esc(p.id)}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>` : `<div class="empty-state">
+        <h3>${state.searchProject ? 'Proyek tidak ditemukan' : 'Belum ada proyek perumahan'}</h3>
+        <p>${state.searchProject ? 'Coba ubah kata kunci pencarian Anda.' : 'Tambahkan proyek perumahan pertama untuk mulai mengelola siteplan dan kavling.'}</p>
+        <button class="btn btn-primary" id="emptyAddBtn" type="button">+ Tambah Perumahan Baru</button>
+      </div>`}
+    `;
+
+    $('#dashSearch').addEventListener('input', e => {
+      state.searchProject = e.target.value;
+      const pos = e.target.selectionStart;
+      renderDashboard(root);
+      const inp = $('#dashSearch'); inp.focus(); inp.setSelectionRange(pos, pos);
+    });
+    $('#dashAddBtn').addEventListener('click', () => openProjectModal(null));
+    $('#emptyAddBtn')?.addEventListener('click', () => openProjectModal(null));
+    root.querySelectorAll('[data-p-open]').forEach(b => b.addEventListener('click', () => openProject(b.dataset.pOpen, 'siteplan')));
+    root.querySelectorAll('[data-p-edit]').forEach(b => b.addEventListener('click', () => openProjectModal(b.dataset.pEdit)));
+    root.querySelectorAll('[data-p-del]').forEach(b => b.addEventListener('click', () => deleteProject(b.dataset.pDel)));
+  }
+
+  /* ================================================================
+     8. VIEW: DETAIL PROYEK (TABS)
+     ================================================================ */
+  function renderProjectView(root, p) {
+    const lots = projectLots(p.id);
+    const s = countStatuses(lots);
+    root.innerHTML = `
+      <div class="flex-between mb-12">
+        <button class="btn btn-secondary btn-sm" id="backDash" type="button">← Kembali ke Dashboard</button>
+        <div class="flex">
+          <button class="btn btn-secondary btn-sm" id="editCurrProj" type="button">Edit Proyek</button>
+          <button class="btn btn-danger btn-sm" id="delCurrProj" type="button">Hapus Proyek</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab${state.projectTab === 'siteplan' ? ' active' : ''}" data-ptab="siteplan" type="button">Siteplan Interaktif</button>
+        <button class="tab${state.projectTab === 'lots' ? ' active' : ''}" data-ptab="lots" type="button">Daftar Kavling (${lots.length})</button>
+        <button class="tab${state.projectTab === 'overview' ? ' active' : ''}" data-ptab="overview" type="button">Ringkasan Proyek</button>
+        <button class="tab${state.projectTab === 'director' ? ' active' : ''}" data-ptab="director" type="button">Progres &amp; Direksi ${state.directorUnlocked ? '🔓' : '🔒'}</button>
+      </div>
+      <div id="projectTabBody"></div>
+    `;
+    $('#backDash').addEventListener('click', () => { state.view = 'dashboard'; render(); });
+    $('#editCurrProj').addEventListener('click', () => openProjectModal(p.id));
+    $('#delCurrProj').addEventListener('click', () => deleteProject(p.id));
+    root.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => {
+      state.projectTab = b.dataset.ptab;
+      renderProjectView(root, p);
+    }));
+
+    const body = $('#projectTabBody');
+    if (state.projectTab === 'siteplan') renderSiteplanTab(body, p, lots);
+    else if (state.projectTab === 'lots') renderLotsTableTab(body, p, lots);
+    else if (state.projectTab === 'overview') renderProjectOverviewTab(body, p, s);
+    else renderDirectorTab(body, p, lots);
+  }
+
+  function renderProjectOverviewTab(body, p, s) {
+    body.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-card accent"><span class="kpi-label">Total Unit</span><strong class="kpi-value">${s.total}</strong></div>
+        <div class="kpi-card"><span class="kpi-label"><i class="kpi-dot" style="background:var(--st-ts)"></i>Tersedia</span><strong class="kpi-value">${s.TS}</strong></div>
+        <div class="kpi-card"><span class="kpi-label"><i class="kpi-dot" style="background:var(--st-bk)"></i>Booking</span><strong class="kpi-value">${s.BK}</strong></div>
+        <div class="kpi-card"><span class="kpi-label"><i class="kpi-dot" style="background:var(--st-kpr)"></i>Proses KPR</span><strong class="kpi-value">${s.KPR}</strong></div>
+        <div class="kpi-card"><span class="kpi-label"><i class="kpi-dot" style="background:var(--st-tj)"></i>Terjual</span><strong class="kpi-value">${s.TJ}</strong></div>
+        <div class="kpi-card"><span class="kpi-label"><i class="kpi-dot" style="background:var(--st-st)"></i>Serah Terima</span><strong class="kpi-value">${s.ST}</strong></div>
+      </div>
+      <div class="card card-pad">
+        <h3 style="color:var(--emerald-900);margin-bottom:10px">${esc(p.name)}</h3>
+        <p class="text-muted mb-12">${esc(p.location || '—')} · Mulai: ${esc(p.startDate || '—')}</p>
+        <p style="margin-bottom:12px">${esc(p.description || 'Belum ada deskripsi proyek.')}</p>
+        <p class="text-sm text-muted"><strong>Informasi tambahan:</strong> ${esc(p.notes || '—')}</p>
+        <div class="flex mt-16" style="padding-top:14px;border-top:1px solid var(--line)">
+          <span class="badge badge-TS">Nilai Penjualan: ${rp(s.sales)}</span>
+          <span class="badge badge-BK">Booking Fee: ${rp(s.fee)}</span>
+          <span class="badge badge-KPR">DP Diterima: ${rp(s.dp)}</span>
+          <span class="badge badge-TJ">Sisa Pembayaran: ${rp(s.remain)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ================================================================
+     9. INTERACTIVE SITEPLAN (ZOOM, PAN, PINCH, ADD, MOVE, DELETE)
+     ================================================================ */
+  function renderSiteplanTab(body, p, lots) {
+    const sp = siteplanImg(p.id);
+    const modeDesc = {
+      view:   'Mode Pilih: Geser gambar untuk melihat area, klik label kavling untuk membuka detail & transaksi konsumen.',
+      add:    'Mode Tambah Kavling: Klik tepat di atas posisi kavling pada gambar siteplan untuk menempatkan titik baru.',
+      move:   'Mode Geser Titik: Tekan & seret label kavling ke posisi baru — koordinat otomatis tersimpan.',
+      delete: 'Mode Hapus Titik: Klik label kavling yang ingin dihapus dari siteplan.',
+    }[state.siteplanMode];
+
+    const modeCls = state.siteplanMode === 'add' ? 'mode-add' : state.siteplanMode === 'move' ? 'mode-move' : state.siteplanMode === 'delete' ? 'mode-del' : '';
+
+    body.innerHTML = `
+      <div class="siteplan-shell">
+        <div class="sp-toolbar">
+          <div class="sp-tools-group">
+            <button class="mode-btn${state.siteplanMode === 'view' ? ' active' : ''}" data-smode="view" type="button">Pilih / Lihat</button>
+            <button class="mode-btn${state.siteplanMode === 'add' ? ' active' : ''}" data-smode="add" type="button">+ Tambah Kavling</button>
+            <button class="mode-btn${state.siteplanMode === 'move' ? ' active' : ''}" data-smode="move" type="button">Geser Titik</button>
+            <button class="mode-btn${state.siteplanMode === 'delete' ? ' active-danger' : ''}" data-smode="delete" type="button">Hapus Titik</button>
+          </div>
+          <div class="sp-tools-group">
+            <button class="btn btn-secondary btn-sm btn-icon" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <span class="zoom-readout" id="zoomReadout">${Math.round(state.zoom * 100)}%</span>
+            <button class="btn btn-secondary btn-sm btn-icon" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button class="btn btn-secondary btn-sm" id="zoomReset" type="button">Reset</button>
+            <label class="btn btn-emerald btn-sm" for="siteplanUpload" style="cursor:pointer">${sp ? 'Ganti Siteplan' : 'Upload Siteplan'}</label>
+            <input id="siteplanUpload" type="file" accept="image/*" class="sr-only" />
+          </div>
+        </div>
+        <div class="sp-banner ${modeCls}">
+          <span>${modeDesc}</span>
+          <span class="tabular" style="font-weight:700">${lots.length} Titik Kavling</span>
+        </div>
+        <div class="sp-viewport${state.siteplanMode === 'add' ? ' adding' : ''}" id="spViewport">
+          ${sp ? `
+            <div class="sp-canvas" id="spCanvas">
+              <img id="spImg" src="${sp.dataUrl}" alt="Siteplan ${esc(p.name)}" draggable="false" />
+              ${lots.map(l => {
+                const dim = state.siteplanFilter !== 'ALL' && l.status !== state.siteplanFilter;
+                return `<button type="button" class="sp-pin status-${l.status}${dim ? ' dimmed' : ''}" data-pin="${esc(l.id)}"
+                  style="left:${l.x}%;top:${l.y}%" title="${esc(l.code)} (${STATUS_META[l.status]?.label || l.status})">${esc(l.code)}</button>`;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="sp-empty">
+              <div class="sp-empty-box">
+                <h3 style="color:var(--emerald-900);margin-bottom:6px">Belum ada gambar siteplan</h3>
+                <p class="text-muted mb-12">Upload gambar denah perumahan (JPG/PNG/SVG) agar Anda dapat menandai titik kavling langsung di atasnya.</p>
+                <label class="btn btn-primary" for="siteplanUpload" style="cursor:pointer">Upload Gambar Siteplan</label>
+              </div>
+            </div>
+          `}
+        </div>
+        <div class="sp-legend">
+          <div class="legend-items">
+            ${Object.entries(STATUS_META).map(([k, v]) => `
+              <span class="legend-item"><i class="legend-swatch" style="background:${v.color}"></i><strong>${k}</strong> = ${v.label}</span>
+            `).join('')}
+          </div>
+          <div class="legend-filter">
+            <button type="button" class="chip-filter${state.siteplanFilter === 'ALL' ? ' active' : ''}" data-sfilt="ALL">Semua</button>
+            ${Object.keys(STATUS_META).map(k => `<button type="button" class="chip-filter${state.siteplanFilter === k ? ' active' : ''}" data-sfilt="${k}">${k}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Mode switches
+    body.querySelectorAll('[data-smode]').forEach(b => b.addEventListener('click', () => {
+      state.siteplanMode = b.dataset.smode;
+      renderSiteplanTab(body, p, lots);
+    }));
+    body.querySelectorAll('[data-sfilt]').forEach(b => b.addEventListener('click', () => {
+      state.siteplanFilter = b.dataset.sfilt;
+      renderSiteplanTab(body, p, lots);
+    }));
+
+    // Upload / replace siteplan
+    $('#siteplanUpload').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        setLoading(true, 'Menyimpan gambar siteplan…');
+        const processed = await readImageFile(file, 2000, 0.86);
+        const existing = siteplanImg(p.id);
+        await dbPut('images', {
+          id: existing ? existing.id : uid('img'),
+          projectId: p.id, kind: 'siteplan', refId: p.id,
+          name: processed.name, mime: processed.mime, dataUrl: processed.dataUrl, createdAt: Date.now(),
+        });
+        await refreshCache();
+        state.zoom = 1; state.panX = 0; state.panY = 0;
+        toast('Gambar siteplan berhasil disimpan.');
+        renderSiteplanTab(body, p, projectLots(p.id));
+      } catch (err) {
+        toast(err.message || 'Gagal mengupload siteplan', 'error');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    if (!sp) return;
+
+    const vp = $('#spViewport');
+    const canvas = $('#spCanvas');
+    const img = $('#spImg');
+
+    const applyTransform = () => {
+      canvas.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.zoom})`;
+      $('#zoomReadout').textContent = Math.round(state.zoom * 100) + '%';
+    };
+
+    const fitInitial = () => {
+      const vw = vp.clientWidth, vh = vp.clientHeight;
+      const iw = img.offsetWidth || 1200, ih = img.offsetHeight || 720;
+      const s = Math.min(vw / iw, vh / ih, 1.25) * 0.96;
+      state.zoom = Math.max(0.25, Math.min(2.5, s));
+      state.panX = (vw - iw * state.zoom) / 2;
+      state.panY = (vh - ih * state.zoom) / 2;
+      applyTransform();
+    };
+    if (state.panX === 0 && state.panY === 0 && state.zoom === 1) {
+      if (img.complete && img.naturalWidth) fitInitial();
+      else img.addEventListener('load', fitInitial, { once: true });
+    } else {
+      applyTransform();
+    }
+
+    const zoomAt = (factor, cx, cy) => {
+      const r = vp.getBoundingClientRect();
+      const px = cx !== undefined ? cx - r.left : r.width / 2;
+      const py = cy !== undefined ? cy - r.top : r.height / 2;
+      const next = Math.max(0.25, Math.min(4, state.zoom * factor));
+      const ratio = next / state.zoom;
+      state.panX = px - (px - state.panX) * ratio;
+      state.panY = py - (py - state.panY) * ratio;
+      state.zoom = next;
+      applyTransform();
+    };
+    $('#zoomIn').addEventListener('click', () => zoomAt(1.25));
+    $('#zoomOut').addEventListener('click', () => zoomAt(0.8));
+    $('#zoomReset').addEventListener('click', fitInitial);
+
+    vp.addEventListener('wheel', e => {
+      e.preventDefault();
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY);
+    }, { passive: false });
+
+    // Pan + Add + Pinch
+    const activePointers = new Map();
+    let panning = null;
+    let pinchStartDist = 0, pinchStartZoom = 1;
+    let draggedPin = null;
+
+    vp.addEventListener('pointerdown', e => {
+      const pinEl = e.target.closest('.sp-pin');
+      if (pinEl) {
+        const lid = pinEl.dataset.pin;
+        if (state.siteplanMode === 'move') {
+          e.stopPropagation();
+          pinEl.setPointerCapture(e.pointerId);
+          draggedPin = { el: pinEl, id: lid, moved: false };
+          return;
+        }
+        return; // click handler below handles view/delete
+      }
+
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchStartZoom = state.zoom;
+        panning = null;
+        return;
+      }
+      panning = { sx: e.clientX, sy: e.clientY, ox: state.panX, oy: state.panY, moved: false };
+      vp.setPointerCapture(e.pointerId);
+      vp.classList.add('panning');
+    });
+
+    vp.addEventListener('pointermove', e => {
+      if (draggedPin) {
+        const r = canvas.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+        const y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+        draggedPin.el.style.left = x.toFixed(3) + '%';
+        draggedPin.el.style.top = y.toFixed(3) + '%';
+        draggedPin.x = Number(x.toFixed(3));
+        draggedPin.y = Number(y.toFixed(3));
+        draggedPin.moved = true;
+        return;
+      }
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2 && pinchStartDist > 0) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+        const targetZoom = Math.max(0.25, Math.min(4, pinchStartZoom * (dist / pinchStartDist)));
+        zoomAt(targetZoom / state.zoom, midX, midY);
+        return;
+      }
+      if (!panning) return;
+      const dx = e.clientX - panning.sx, dy = e.clientY - panning.sy;
+      if (Math.hypot(dx, dy) > 4) panning.moved = true;
+      state.panX = panning.ox + dx;
+      state.panY = panning.oy + dy;
+      applyTransform();
+    });
+
+    const endPointer = async e => {
+      if (draggedPin) {
+        const dp = draggedPin; draggedPin = null;
+        if (dp.moved) {
+          const lot = state.lots.find(l => l.id === dp.id);
+          if (lot) {
+            lot.x = dp.x; lot.y = dp.y; lot.updatedAt = Date.now();
+            await dbPut('lots', lot);
+            toast(`Posisi ${lot.code} diperbarui.`);
+          }
+        }
+        return;
+      }
+      activePointers.delete(e.pointerId);
+      vp.classList.remove('panning');
+      if (panning && !panning.moved && state.siteplanMode === 'add') {
+        const r = canvas.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        if (x >= 0 && x <= 100 && y >= 0 && y <= 100) {
+          await addLotAt(p.id, Number(x.toFixed(3)), Number(y.toFixed(3)));
+        }
+      }
+      panning = null;
+    };
+    vp.addEventListener('pointerup', endPointer);
+    vp.addEventListener('pointercancel', endPointer);
+
+    // Pin click (view or delete)
+    canvas.querySelectorAll('.sp-pin').forEach(pin => {
+      pin.addEventListener('click', async e => {
+        e.stopPropagation();
+        const lid = pin.dataset.pin;
+        if (state.siteplanMode === 'move') return;
+        if (state.siteplanMode === 'delete') {
+          await deleteLot(lid);
+        } else {
+          openLotModal(lid);
+        }
+      });
+    });
+  }
+
+  function suggestNextLotCode(pid) {
+    const existing = projectLots(pid).map(l => l.code);
+    for (let i = 1; i <= 999; i++) {
+      const code = `A.${String(i).padStart(2, '0')}`;
+      if (!existing.includes(code)) return code;
+    }
+    return `K.${existing.length + 1}`;
+  }
+
+  async function addLotAt(pid, x, y) {
+    const suggested = suggestNextLotCode(pid);
+    const code = prompt('Masukkan kode kavling unik (contoh: A.01, B.02):', suggested);
+    if (code === null) return;
+    const clean = code.trim();
+    if (!clean) { toast('Kode kavling wajib diisi.', 'warn'); return; }
+    if (projectLots(pid).some(l => l.code.toLowerCase() === clean.toLowerCase())) {
+      toast(`Kode kavling "${clean}" sudah digunakan di proyek ini.`, 'warn');
+      return;
+    }
+    const lot = {
+      id: uid('lot'), projectId: pid, code: clean, unitType: '',
+      x, y, status: 'TS',
+      consumer: { name: '', nik: '', phone: '', wa: '', address: '', job: '', marketing: '' },
+      booking: { date: '', price: 0, fee: 0, dp: 0, method: 'KPR Bank BRI' },
+      kpr: { sp3k: 'Belum Ada', submitDate: '', bankStatus: 'Belum Diajukan', akadDate: '', certStatus: 'Belum Pecah', imbStatus: 'Belum Terbit', docNote: '' },
+      build: { pct: 0, stage: 'Belum Dimulai', startDate: '', targetDate: '' },
+      handover: { bastStatus: 'Belum BAST', date: '', keyStatus: 'Di Perusahaan', note: '' },
+      updatedAt: Date.now(),
+    };
+    await dbPut('lots', lot);
+    await refreshCache();
+    toast(`Kavling ${clean} berhasil ditambahkan.`);
+    render();
+    openLotModal(lot.id);
+  }
+
+  async function deleteLot(lid) {
+    const lot = state.lots.find(l => l.id === lid);
+    if (!lot) return;
+    if (!confirm(`Hapus kavling ${lot.code} beserta seluruh data konsumen & fotonya?`)) return;
+    await dbDel('lots', lid);
+    const imgs = state.images.filter(im => im.refId === lid);
+    for (const im of imgs) await dbDel('images', im.id);
+    await refreshCache();
+    if (state.selectedLotId === lid) closeLotModal(true);
+    toast(`Kavling ${lot.code} dihapus.`);
+    render();
+  }
+
+  /* ================================================================
+     10. TAB: DAFTAR KAVLING (TABLE)
+     ================================================================ */
+  function renderLotsTableTab(body, p, lots) {
+    const q = state.lotSearch.trim().toLowerCase();
+    const list = lots.filter(l => {
+      if (state.lotFilterStatus !== 'ALL' && l.status !== state.lotFilterStatus) return false;
+      if (!q) return true;
+      return (l.code + ' ' + (l.consumer?.name || '') + ' ' + (l.consumer?.marketing || '')).toLowerCase().includes(q);
+    }).sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
+
+    body.innerHTML = `
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="lotTblSearch" type="search" value="${esc(state.lotSearch)}" placeholder="Cari kode kavling, konsumen, atau marketing…" />
+        </div>
+        <select id="lotTblStatus" style="height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff">
+          <option value="ALL">Semua Status</option>
+          ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}"${state.lotFilterStatus === k ? ' selected' : ''}>${k} – ${v.label}</option>`).join('')}
+        </select>
+        <button class="btn btn-primary btn-sm" id="addLotManual" type="button">+ Tambah Kavling</button>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th><th>Status</th><th>Konsumen</th><th>Marketing</th>
+                <th class="num">Harga Jual</th><th class="num">DP + Fee</th><th class="num">Sisa</th>
+                <th>Progres</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.length ? list.map(l => {
+                const pr = Number(l.booking?.price) || 0, fe = Number(l.booking?.fee) || 0, dp = Number(l.booking?.dp) || 0;
+                const rem = Math.max(0, pr - fe - dp);
+                return `<tr>
+                  <td><strong>${esc(l.code)}</strong><div class="text-sm text-muted">${esc(l.unitType || '—')}</div></td>
+                  <td><span class="badge badge-${l.status}">${l.status} · ${STATUS_META[l.status]?.label || ''}</span></td>
+                  <td>${esc(l.consumer?.name || '—')}<div class="text-sm text-muted">${esc(l.consumer?.phone || '')}</div></td>
+                  <td>${esc(l.consumer?.marketing || '—')}</td>
+                  <td class="num">${rp(pr)}</td>
+                  <td class="num">${rp(fe + dp)}</td>
+                  <td class="num">${rp(rem)}</td>
+                  <td style="min-width:120px">
+                    <div class="text-sm tabular" style="font-weight:700">${l.build?.pct || 0}%</div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${l.build?.pct || 0}%"></div></div>
+                  </td>
+                  <td>
+                    <div class="flex" style="flex-nowrap">
+                      <button class="btn btn-secondary btn-sm" data-open-lot="${esc(l.id)}" type="button">Detail</button>
+                      <button class="btn btn-danger btn-sm" data-del-lot="${esc(l.id)}" type="button">Hapus</button>
+                    </div>
+                  </td>
+                </tr>`;
+              }).join('') : `<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--muted)">Tidak ada kavling yang sesuai filter.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    $('#lotTblSearch').addEventListener('input', e => {
+      state.lotSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderLotsTableTab(body, p, lots);
+      const inp = $('#lotTblSearch'); inp.focus(); inp.setSelectionRange(pos, pos);
+    });
+    $('#lotTblStatus').addEventListener('change', e => { state.lotFilterStatus = e.target.value; renderLotsTableTab(body, p, lots); });
+    $('#addLotManual').addEventListener('click', () => addLotAt(p.id, 50, 50));
+    body.querySelectorAll('[data-open-lot]').forEach(b => b.addEventListener('click', () => openLotModal(b.dataset.openLot)));
+    body.querySelectorAll('[data-del-lot]').forEach(b => b.addEventListener('click', () => deleteLot(b.dataset.delLot)));
+  }
+
+  /* ================================================================
+     11. VIEW: DIRECTOR DASHBOARD (PASSWORD PROTECTED)
+     ================================================================ */
+  async function renderDirectorTab(body, p, lots) {
+    if (!state.directorUnlocked) {
+      body.innerHTML = `
+        <div class="lock-card">
+          <div class="lock-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Halaman Khusus Direksi</h3>
+          <p>Masukkan password untuk mengakses data perizinan, biaya proyek, progres fasum, dan dokumentasi <strong>${esc(p.name)}</strong>.</p>
+          <form id="dirUnlockForm" style="display:flex;flex-direction:column;gap:12px">
+            <div class="field" style="text-align:left">
+              <label for="dirPassIn">Password Direksi</label>
+              <input id="dirPassIn" type="password" autocomplete="off" required placeholder="Masukkan password…" />
+            </div>
+            <button class="btn btn-primary" type="submit">Buka Dashboard Direksi</button>
+          </form>
+          <p class="text-sm text-muted mt-12">Password awal: <strong>1234</strong> (dapat diganti setelah masuk).</p>
+        </div>
+      `;
+      $('#dirUnlockForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const stored = await dbGet('settings', 'director_pass');
+        const expected = stored ? stored.value : simpleHash('1234');
+        if (simpleHash($('#dirPassIn').value) === expected) {
+          state.directorUnlocked = true;
+          toast('Akses Direksi dibuka.');
+          render();
+        } else {
+          toast('Password salah. Silakan coba lagi.', 'error');
+          $('#dirPassIn').value = '';
+          $('#dirPassIn').focus();
+        }
+      });
+      return;
+    }
+
+    const d = await getOrCreateDirector(p.id);
+    const totalPermit = d.permits.reduce((a, x) => a + (Number(x.cost) || 0), 0);
+    const totalCost = d.costs.reduce((a, x) => a + (Number(x.amount) || 0), 0);
+    const unitPlanned = lots.length;
+    const unitDone = lots.filter(l => (l.build?.pct || 0) >= 100).length;
+    const unitNotStarted = lots.filter(l => (l.build?.pct || 0) <= 0).length;
+    const unitProgress = unitPlanned - unitDone - unitNotStarted;
+    const avgBuild = unitPlanned ? Math.round(lots.reduce((a, l) => a + (Number(l.build?.pct) || 0), 0) / unitPlanned) : 0;
+
+    body.innerHTML = `
+      <div class="flex-between mb-12">
+        <div class="sub-tabs" style="margin:0">
+          <button class="sub-tab${state.directorTab === 'permits' ? ' active' : ''}" data-dtab="permits" type="button">A. Perizinan</button>
+          <button class="sub-tab${state.directorTab === 'costs' ? ' active' : ''}" data-dtab="costs" type="button">B. Biaya Proyek</button>
+          <button class="sub-tab${state.directorTab === 'fasum' ? ' active' : ''}" data-dtab="fasum" type="button">C. Tahap Awal &amp; Fasum</button>
+          <button class="sub-tab${state.directorTab === 'units' ? ' active' : ''}" data-dtab="units" type="button">D. Progres Unit</button>
+          <button class="sub-tab${state.directorTab === 'docs' ? ' active' : ''}" data-dtab="docs" type="button">E. Dokumentasi</button>
+        </div>
+        <div class="flex">
+          <button class="btn btn-secondary btn-sm" id="changePassBtn" type="button">Ganti Password</button>
+          <button class="btn btn-danger btn-sm" id="lockDirBtn" type="button">🔒 Kunci Kembali</button>
+        </div>
+      </div>
+
+      <div id="dirBody"></div>
+    `;
+    body.querySelectorAll('[data-dtab]').forEach(b => b.addEventListener('click', () => {
+      state.directorTab = b.dataset.dtab;
+      renderDirectorTab(body, p, lots);
+    }));
+    $('#lockDirBtn').addEventListener('click', () => {
+      state.directorUnlocked = false;
+      toast('Halaman Direksi dikunci kembali.');
+      render();
+    });
+    $('#changePassBtn').addEventListener('click', async () => {
+      const oldP = prompt('Masukkan password lama:');
+      if (oldP === null) return;
+      const stored = await dbGet('settings', 'director_pass');
+      const expected = stored ? stored.value : simpleHash('1234');
+      if (simpleHash(oldP) !== expected) { toast('Password lama tidak sesuai.', 'error'); return; }
+      const newP = prompt('Masukkan password baru (minimal 4 karakter):');
+      if (!newP || newP.length < 4) { toast('Password minimal 4 karakter.', 'warn'); return; }
+      await dbPut('settings', { key: 'director_pass', value: simpleHash(newP) });
+      toast('Password Direksi berhasil diganti.');
+    });
+
+    const dbEl = $('#dirBody');
+
+    if (state.directorTab === 'permits') {
+      dbEl.innerHTML = `
+        <div class="card card-pad">
+          <div class="section-head">
+            <div><h2>A. Perizinan Proyek</h2><p>Status dokumen legalitas induk dan estimasi biaya perizinan.</p></div>
+            <span class="badge badge-ST">Total Biaya: ${rp(totalPermit)}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dokumen</th><th>Status</th><th>Biaya (Rp)</th><th>Catatan</th></tr></thead>
+              <tbody>
+                ${d.permits.map((pm, idx) => `<tr>
+                  <td><strong>${esc(pm.label)}</strong></td>
+                  <td>
+                    <select data-pm-status="${idx}" style="min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line-2)">
+                      ${['Belum','Proses','Selesai'].map(st => `<option${pm.status === st ? ' selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td><input type="number" min="0" step="100000" data-pm-cost="${idx}" value="${Number(pm.cost) || 0}" class="tabular" style="width:160px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line-2)" /></td>
+                  <td><input type="text" data-pm-note="${idx}" value="${esc(pm.note)}" placeholder="Catatan tambahan…" style="width:100%;min-width:180px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line-2)" /></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="flex-between mt-16">
+            <strong class="tabular">Total Biaya Perizinan: ${rp(totalPermit)}</strong>
+            <button class="btn btn-primary" id="savePermitsBtn" type="button">Simpan Perizinan</button>
+          </div>
+        </div>
+      `;
+      $('#savePermitsBtn').addEventListener('click', async () => {
+        d.permits.forEach((pm, i) => {
+          pm.status = dbEl.querySelector(`[data-pm-status="${i}"]`).value;
+          pm.cost = Number(dbEl.querySelector(`[data-pm-cost="${i}"]`).value) || 0;
+          pm.note = dbEl.querySelector(`[data-pm-note="${i}"]`).value;
+        });
+        d.updatedAt = Date.now();
+        await dbPut('directors', d);
+        toast('Data perizinan tersimpan.');
+        renderDirectorTab(body, p, lots);
+      });
+    } else if (state.directorTab === 'costs') {
+      dbEl.innerHTML = `
+        <div class="card card-pad">
+          <div class="section-head">
+            <div><h2>B. Biaya-Biaya Proyek</h2><p>Input nominal rupiah; total otomatis dihitung.</p></div>
+            <span class="badge badge-ST tabular" id="costTotalBadge">Total: ${rp(totalCost)}</span>
+          </div>
+          <div class="form-grid">
+            ${d.costs.map((c, i) => `
+              <div class="field">
+                <label for="cost_${i}">${esc(c.label)} (Rp)</label>
+                <input id="cost_${i}" data-cost-idx="${i}" type="number" min="0" step="1000000" value="${Number(c.amount) || 0}" class="tabular" />
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex-between mt-16" style="padding-top:14px;border-top:1px solid var(--line)">
+            <div>
+              <div class="text-sm text-muted">Total Keseluruhan Biaya Proyek</div>
+              <div style="font-size:24px;font-weight:800;color:var(--emerald-900)" class="tabular" id="costTotalLive">${rp(totalCost)}</div>
+            </div>
+            <button class="btn btn-primary" id="saveCostsBtn" type="button">Simpan Biaya Proyek</button>
+          </div>
+        </div>
+      `;
+      const updateCostSum = () => {
+        let sum = 0;
+        dbEl.querySelectorAll('[data-cost-idx]').forEach(inp => sum += Number(inp.value) || 0);
+        $('#costTotalLive').textContent = rp(sum);
+        $('#costTotalBadge').textContent = 'Total: ' + rp(sum);
+      };
+      dbEl.querySelectorAll('[data-cost-idx]').forEach(inp => inp.addEventListener('input', updateCostSum));
+      $('#saveCostsBtn').addEventListener('click', async () => {
+        dbEl.querySelectorAll('[data-cost-idx]').forEach(inp => {
+          d.costs[Number(inp.dataset.costIdx)].amount = Number(inp.value) || 0;
+        });
+        d.updatedAt = Date.now();
+        await dbPut('directors', d);
+        toast('Data biaya proyek tersimpan.');
+      });
+    } else if (state.directorTab === 'fasum') {
+      dbEl.innerHTML = `
+        <div class="card card-pad">
+          <div class="section-head">
+            <div><h2>C. Progres Tahap Awal &amp; Fasilitas Umum</h2><p>Atur persentase progres dan upload dokumentasi foto tiap kegiatan.</p></div>
+            <button class="btn btn-primary btn-sm" id="saveFasumBtn" type="button">Simpan Progres Fasum</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            ${d.fasum.map((f, i) => {
+              const photos = state.images.filter(im => im.projectId === p.id && im.kind === 'fasum' && im.refId === f.key);
+              return `<div class="fieldset-card" style="margin:0">
+                <div class="flex-between mb-12">
+                  <strong>${esc(f.label)}</strong>
+                  <span class="badge badge-TS tabular" id="fasumLbl_${i}">${f.pct}%</span>
+                </div>
+                <input type="range" min="0" max="100" value="${f.pct}" data-fasum-rng="${i}" style="width:100%" />
+                <div class="progress-track mt-12"><div class="progress-fill" id="fasumBar_${i}" style="width:${f.pct}%"></div></div>
+                <div class="flex mt-12">
+                  <label class="btn btn-secondary btn-sm" style="cursor:pointer">
+                    + Upload Foto
+                    <input type="file" accept="image/*" multiple data-fasum-file="${f.key}" class="sr-only" />
+                  </label>
+                </div>
+                ${photos.length ? `<div class="photo-grid">${photos.map(renderPhotoTile).join('')}</div>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      dbEl.querySelectorAll('[data-fasum-rng]').forEach(rng => rng.addEventListener('input', () => {
+        const i = rng.dataset.fasumRng;
+        $(`#fasumLbl_${i}`).textContent = rng.value + '%';
+        $(`#fasumBar_${i}`).style.width = rng.value + '%';
+      }));
+      dbEl.querySelectorAll('[data-fasum-file]').forEach(inp => inp.addEventListener('change', async e => {
+        await uploadProjectFiles(p.id, 'fasum', inp.dataset.fasumFile, e.target.files);
+        renderDirectorTab(body, p, lots);
+      }));
+      $('#saveFasumBtn').addEventListener('click', async () => {
+        dbEl.querySelectorAll('[data-fasum-rng]').forEach(rng => {
+          d.fasum[Number(rng.dataset.fasumRng)].pct = Number(rng.value) || 0;
+        });
+        d.updatedAt = Date.now();
+        await dbPut('directors', d);
+        toast('Progres tahap awal & fasum tersimpan.');
+      });
+      bindPhotoActions(dbEl, () => renderDirectorTab(body, p, lots));
+    } else if (state.directorTab === 'units') {
+      const sorted = [...lots].sort((a, b) => (b.build?.pct || 0) - (a.build?.pct || 0));
+      dbEl.innerHTML = `
+        <div class="kpi-grid" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+          <div class="kpi-card accent"><span class="kpi-label">Direncanakan</span><strong class="kpi-value">${unitPlanned}</strong></div>
+          <div class="kpi-card"><span class="kpi-label">Sedang Dibangun</span><strong class="kpi-value">${unitProgress}</strong></div>
+          <div class="kpi-card"><span class="kpi-label">Selesai (100%)</span><strong class="kpi-value">${unitDone}</strong></div>
+          <div class="kpi-card"><span class="kpi-label">Belum Dibangun</span><strong class="kpi-value">${unitNotStarted}</strong></div>
+          <div class="kpi-card"><span class="kpi-label">Rata-rata Progres</span><strong class="kpi-value">${avgBuild}%</strong></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kavling</th><th>Status</th><th>Tahapan</th><th>Progres</th><th>Target Selesai</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${sorted.length ? sorted.map(l => `<tr>
+                  <td><strong>${esc(l.code)}</strong><div class="text-sm text-muted">${esc(l.consumer?.name || 'Belum terjual')}</div></td>
+                  <td><span class="badge badge-${l.status}">${l.status}</span></td>
+                  <td>${esc(l.build?.stage || 'Belum Dimulai')}</td>
+                  <td style="min-width:160px"><div class="flex-between text-sm tabular"><strong>${l.build?.pct || 0}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${l.build?.pct || 0}%"></div></div></td>
+                  <td>${esc(l.build?.targetDate || '—')}</td>
+                  <td><button class="btn btn-secondary btn-sm" data-u-open="${esc(l.id)}" type="button">Edit</button></td>
+                </tr>`).join('') : `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">Belum ada kavling pada proyek ini.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      dbEl.querySelectorAll('[data-u-open]').forEach(b => b.addEventListener('click', () => openLotModal(b.dataset.uOpen)));
+    } else if (state.directorTab === 'docs') {
+      const docs = state.images.filter(im => im.projectId === p.id && im.kind === 'doc');
+      dbEl.innerHTML = `
+        <div class="card card-pad">
+          <div class="section-head">
+            <div><h2>E. Dokumentasi Proyek</h2><p>Upload foto pembangunan, fasilitas umum, perizinan, kondisi lapangan, atau dokumen pendukung.</p></div>
+          </div>
+          <div class="form-grid mb-12">
+            <div class="field">
+              <label for="docCat">Kategori Dokumentasi</label>
+              <select id="docCat">${DOC_CATS.map(c => `<option>${c}</option>`).join('')}</select>
+            </div>
+            <div class="field">
+              <label for="docFile">Pilih File (Foto / PDF / Dokumen)</label>
+              <input id="docFile" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" multiple />
+            </div>
+          </div>
+          ${docs.length ? `<div class="photo-grid">${docs.map(renderPhotoTile).join('')}</div>`
+            : `<p class="text-muted">Belum ada dokumentasi yang di-upload untuk proyek ini.</p>`}
+        </div>
+      `;
+      $('#docFile').addEventListener('change', async e => {
+        await uploadProjectFiles(p.id, 'doc', $('#docCat').value, e.target.files);
+        renderDirectorTab(body, p, lots);
+      });
+      bindPhotoActions(dbEl, () => renderDirectorTab(body, p, lots));
+    }
+  }
+
+  function renderPhotoTile(im) {
+    const isImg = im.mime && im.mime.startsWith('image/');
+    return `<div class="photo-item">
+      ${isImg ? `<img src="${im.dataUrl}" alt="${esc(im.name)}" data-zoom="${esc(im.dataUrl)}" />`
+              : `<div class="photo-item-doc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg><span>${esc(im.name)}</span></div>`}
+      <button class="photo-del" type="button" data-img-del="${esc(im.id)}" aria-label="Hapus file">×</button>
+      <div class="photo-cap">${esc(im.refId && im.kind === 'doc' ? im.refId : im.name)}</div>
+    </div>`;
+  }
+
+  async function uploadProjectFiles(projectId, kind, refId, fileList) {
+    const files = [...(fileList || [])];
+    if (!files.length) return;
+    setLoading(true, `Memproses ${files.length} file…`);
+    try {
+      for (const f of files) {
+        const res = await readImageFile(f, 1500, 0.8);
+        await dbPut('images', {
+          id: uid('img'), projectId, kind, refId,
+          name: res.name, mime: res.mime, dataUrl: res.dataUrl, createdAt: Date.now(),
+        });
+      }
+      await refreshCache();
+      toast(`${files.length} file berhasil disimpan.`);
+    } catch (err) {
+      toast(err.message || 'Gagal mengupload file', 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function bindPhotoActions(container, afterDelete) {
+    container.querySelectorAll('[data-zoom]').forEach(img => img.addEventListener('click', () => {
+      $('#lightboxImg').src = img.dataset.zoom;
+      $('#lightbox').classList.add('open');
+    }));
+    container.querySelectorAll('[data-img-del]').forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm('Hapus foto/dokumen ini?')) return;
+      await dbDel('images', btn.dataset.imgDel);
+      await refreshCache();
+      toast('File dihapus.');
+      afterDelete();
+    }));
+  }
+
+  /* ================================================================
+     12. VIEW: STATISTIK & LAPORAN
+     ================================================================ */
+  function renderReportsView(root) {
+    const now = new Date();
+    const filterLot = l => {
+      if (state.reportProject !== 'ALL' && l.projectId !== state.reportProject) return false;
+      if (state.reportPeriod !== 'ALL' && l.booking?.date) {
+        const d = new Date(l.booking.date);
+        if (state.reportPeriod === 'MONTH' && (d.getMonth() !== now.getMonth() || d.getFullYear() !== now.getFullYear())) return false;
+        if (state.reportPeriod === 'YEAR' && d.getFullYear() !== now.getFullYear()) return false;
+      } else if (state.reportPeriod !== 'ALL' && !l.booking?.date) {
+        return false;
+      }
+      return true;
+    };
+    const lots = state.lots.filter(filterLot);
+    const s = countStatuses(lots);
+
+    // SVG Donut chart
+    const total = Math.max(1, s.total);
+    let offset = 0;
+    const R = 64, C = 2 * Math.PI * R;
+    const slices = Object.entries(STATUS_META).map(([k, v]) => {
+      const val = s[k];
+      const len = (val / total) * C;
+      const el = val ? `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${v.color}" stroke-width="26" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 90 90)"/>` : '';
+      offset += len;
+      return el;
+    }).join('');
+
+    // SVG Sales bar chart per project
+    const projBars = state.projects.map(p => ({ name: p.name, st: countStatuses(projectLots(p.id)) }));
+    const maxSales = Math.max(1, ...projBars.map(x => x.st.sales));
+
+    root.innerHTML = `
+      <div class="toolbar">
+        <select id="repProj" style="height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff">
+          <option value="ALL">Semua Proyek Perumahan</option>
+          ${state.projects.map(p => `<option value="${esc(p.id)}"${state.reportProject === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}
+        </select>
+        <select id="repPeriod" style="height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff">
+          <option value="ALL"${state.reportPeriod === 'ALL' ? ' selected' : ''}>Semua Periode</option>
+          <option value="MONTH"${state.reportPeriod === 'MONTH' ? ' selected' : ''}>Bulan Ini (Tgl Booking)</option>
+          <option value="YEAR"${state.reportPeriod === 'YEAR' ? ' selected' : ''}>Tahun Ini (Tgl Booking)</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="repCsvBtn" type="button">Export CSV / Excel</button>
+        <button class="btn btn-secondary btn-sm" onclick="window.print()" type="button">Cetak Laporan</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card accent"><span class="kpi-label">Total Unit</span><strong class="kpi-value">${s.total}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Tersedia (TS)</span><strong class="kpi-value">${s.TS}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Booking (BK)</span><strong class="kpi-value">${s.BK}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Proses KPR</span><strong class="kpi-value">${s.KPR}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Terjual (TJ)</span><strong class="kpi-value">${s.TJ}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Serah Terima</span><strong class="kpi-value">${s.ST}</strong></div>
+      </div>
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="kpi-card"><span class="kpi-label">Total Nilai Penjualan</span><strong class="kpi-value" style="font-size:20px">${rp(s.sales)}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Total Booking Fee</span><strong class="kpi-value" style="font-size:20px">${rp(s.fee)}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Total DP Diterima</span><strong class="kpi-value" style="font-size:20px">${rp(s.dp)}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Total Sisa Pembayaran</span><strong class="kpi-value" style="font-size:20px">${rp(s.remain)}</strong></div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card card-pad chart-box">
+          <h3 style="font-size:15px;color:var(--emerald-900);margin-bottom:14px">Distribusi Status Unit</h3>
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center">
+            <svg width="180" height="180" viewBox="0 0 180 180">
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#E5EAE7" stroke-width="26"/>
+              ${slices}
+              <text x="90" y="86" text-anchor="middle" font-size="24" font-weight="800" fill="#083A28">${s.total}</text>
+              <text x="90" y="106" text-anchor="middle" font-size="11" fill="#5A6862">UNIT</text>
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:140px">
+              ${Object.entries(STATUS_META).map(([k, v]) => `
+                <div class="flex-between text-sm"><span class="legend-item"><i class="legend-swatch" style="background:${v.color}"></i>${k} – ${v.label}</span><strong class="tabular">${s[k]}</strong></div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad chart-box">
+          <h3 style="font-size:15px;color:var(--emerald-900);margin-bottom:14px">Nilai Penjualan per Proyek</h3>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            ${projBars.length ? projBars.map(pb => `
+              <div>
+                <div class="flex-between text-sm mb-12" style="margin-bottom:4px">
+                  <strong>${esc(pb.name)}</strong>
+                  <span class="tabular text-muted">${rp(pb.st.sales)} (${pb.st.total} unit)</span>
+                </div>
+                <div class="progress-track" style="height:12px">
+                  <div class="progress-fill" style="width:${Math.round((pb.st.sales / maxSales) * 100)}%"></div>
+                </div>
+              </div>
+            `).join('') : '<p class="text-muted">Belum ada data proyek.</p>'}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-pad" style="border-bottom:1px solid var(--line)"><h3 style="font-size:15px;color:var(--emerald-900)">Rekap per Proyek Perumahan</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Proyek</th><th class="num">Total</th><th class="num">TS</th><th class="num">BK</th><th class="num">KPR</th><th class="num">TJ</th><th class="num">ST</th><th class="num">Nilai Penjualan</th><th class="num">Sisa Bayar</th></tr></thead>
+            <tbody>
+              ${projBars.map(pb => `<tr>
+                <td><strong>${esc(pb.name)}</strong></td>
+                <td class="num">${pb.st.total}</td><td class="num">${pb.st.TS}</td><td class="num">${pb.st.BK}</td>
+                <td class="num">${pb.st.KPR}</td><td class="num">${pb.st.TJ}</td><td class="num">${pb.st.ST}</td>
+                <td class="num">${rp(pb.st.sales)}</td><td class="num">${rp(pb.st.remain)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    $('#repProj').addEventListener('change', e => { state.reportProject = e.target.value; renderReportsView(root); });
+    $('#repPeriod').addEventListener('change', e => { state.reportPeriod = e.target.value; renderReportsView(root); });
+    $('#repCsvBtn').addEventListener('click', exportCsvReport);
+  }
+
+  /* ================================================================
+     13. VIEW: BACKUP & RESTORE
+     ================================================================ */
+  function renderBackupView(root) {
+    root.innerHTML = `
+      <div class="form-grid">
+        <div class="card card-pad">
+          <h3 style="color:var(--emerald-900);margin-bottom:8px">Export Backup Database</h3>
+          <p class="text-muted mb-12">Unduh seluruh data proyek, kavling, konsumen, progres direksi, password, serta gambar siteplan &amp; dokumentasi dalam satu file <code>.json</code>.</p>
+          <div class="text-sm mb-12">
+            <div>• Proyek: <strong>${state.projects.length}</strong></div>
+            <div>• Kavling: <strong>${state.lots.length}</strong></div>
+            <div>• Gambar &amp; Dokumen: <strong>${state.images.length}</strong></div>
+          </div>
+          <button class="btn btn-primary" id="btnExportBackup" type="button">Download File Backup (.json)</button>
+        </div>
+        <div class="card card-pad">
+          <h3 style="color:var(--emerald-900);margin-bottom:8px">Restore / Import Backup</h3>
+          <p class="text-muted mb-12">Pulihkan seluruh database dari file backup sebelumnya. Proses ini akan mengganti seluruh data saat ini setelah Anda konfirmasi.</p>
+          <label class="btn btn-emerald" style="cursor:pointer">
+            Pilih File Backup (.json)
+            <input id="inpImportBackup" type="file" accept=".json,application/json" class="sr-only" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card card-pad mt-16">
+        <div class="flex-between">
+          <div>
+            <h3 style="color:var(--emerald-900);margin-bottom:4px">Export Laporan ke CSV / Excel</h3>
+            <p class="text-muted">Format UTF-8 siap dibuka di Microsoft Excel atau Google Sheets.</p>
+          </div>
+          <button class="btn btn-secondary" id="btnBackupCsv" type="button">Export CSV Sekarang</button>
+        </div>
+      </div>
+
+      <div class="card card-pad mt-16" style="border-color:#FECACA">
+        <div class="flex-between">
+          <div>
+            <h3 style="color:var(--danger);margin-bottom:4px">Reset Seluruh Data Lokal</h3>
+            <p class="text-muted">Menghapus permanen seluruh proyek, kavling, gambar, dan laporan di perangkat ini.</p>
+          </div>
+          <button class="btn btn-danger" id="btnClearAll" type="button">Hapus Semua Data</button>
+        </div>
+      </div>
+    `;
+
+    $('#btnExportBackup').addEventListener('click', exportFullBackup);
+    $('#btnBackupCsv').addEventListener('click', exportCsvReport);
+    $('#inpImportBackup').addEventListener('change', importFullBackup);
+    $('#btnClearAll').addEventListener('click', async () => {
+      if (!confirm('PERINGATAN: Seluruh data akan dihapus permanen. Lanjutkan?')) return;
+      if (!confirm('Konfirmasi terakhir: Pastikan Anda sudah membuat backup jika diperlukan. Hapus sekarang?')) return;
+      await Promise.all([dbClear('projects'), dbClear('lots'), dbClear('images'), dbClear('directors')]);
+      await refreshCache();
+      toast('Seluruh data berhasil dihapus.');
+      state.view = 'dashboard';
+      render();
+    });
+  }
+
+  async function exportFullBackup() {
+    try {
+      setLoading(true, 'Menyiapkan file backup…');
+      const [projects, lots, images, directors, settings] = await Promise.all([
+        dbAll('projects'), dbAll('lots'), dbAll('images'), dbAll('directors'), dbAll('settings')
+      ]);
+      const payload = { app: "D'VILLA PMS", version: 1, exportedAt: new Date().toISOString(), projects, lots, images, directors, settings };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `dvilla-backup-${todayISO()}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      toast('Backup database berhasil diunduh.');
+    } catch (err) {
+      toast('Gagal membuat backup: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function importFullBackup(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    e.target.value = '';
+    if (!confirm('Restore akan mengganti SELURUH data saat ini dengan isi file backup. Lanjutkan?')) return;
+    try {
+      setLoading(true, 'Memulihkan database…');
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!Array.isArray(data.projects) || !Array.isArray(data.lots)) {
+        throw new Error('Format file backup tidak valid.');
+      }
+      await Promise.all([dbClear('projects'), dbClear('lots'), dbClear('images'), dbClear('directors'), dbClear('settings')]);
+      for (const x of data.projects) await dbPut('projects', x);
+      for (const x of data.lots) await dbPut('lots', x);
+      for (const x of (data.images || [])) await dbPut('images', x);
+      for (const x of (data.directors || [])) await dbPut('directors', x);
+      for (const x of (data.settings || [])) await dbPut('settings', x);
+      await dbPut('settings', { key: 'seeded_v1', value: true });
+      await refreshCache();
+      toast('Database berhasil dipulihkan dari backup!');
+      state.view = 'dashboard';
+      render();
+    } catch (err) {
+      toast('Gagal restore backup: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function exportCsvReport() {
+    const headers = ['Proyek','Kode Kavling','Tipe','Status','Konsumen','NIK','HP','WA','Marketing','Tanggal Booking','Harga Jual','Booking Fee','DP','Sisa Pembayaran','Metode Bayar','SP3K','Status Bank','Tanggal Akad','Sertifikat','IMB/PBG','Progres %','Tahapan','BAST','Tanggal ST','Kunci'];
+    const rows = state.lots.map(l => {
+      const pName = state.projects.find(p => p.id === l.projectId)?.name || '';
+      const pr = Number(l.booking?.price) || 0, fe = Number(l.booking?.fee) || 0, dp = Number(l.booking?.dp) || 0;
+      return [
+        pName, l.code, l.unitType || '', `${l.status} - ${STATUS_META[l.status]?.label || ''}`,
+        l.consumer?.name || '', l.consumer?.nik || '', l.consumer?.phone || '', l.consumer?.wa || '', l.consumer?.marketing || '',
+        l.booking?.date || '', pr, fe, dp, Math.max(0, pr - fe - dp), l.booking?.method || '',
+        l.kpr?.sp3k || '', l.kpr?.bankStatus || '', l.kpr?.akadDate || '', l.kpr?.certStatus || '', l.kpr?.imbStatus || '',
+        l.build?.pct || 0, l.build?.stage || '', l.handover?.bastStatus || '', l.handover?.date || '', l.handover?.keyStatus || ''
+      ];
+    });
+    const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `dvilla-laporan-${todayISO()}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    toast('Laporan CSV berhasil diunduh.');
+  }
+
+  /* ================================================================
+     14. MODAL: PROJECT CRUD
+     ================================================================ */
+  function openProjectModal(pid) {
+    state.projectTempSiteplan = null;
+    $('#pfPreviewWrap').classList.add('hidden');
+    $('#pfSiteplanFile').value = '';
+    if (pid) {
+      const p = state.projects.find(x => x.id === pid);
+      if (!p) return;
+      $('#projectModalTitle').textContent = 'Edit Proyek Perumahan';
+      $('#pfId').value = p.id;
+      $('#pfName').value = p.name || '';
+      $('#pfLocation').value = p.location || '';
+      $('#pfStart').value = p.startDate || '';
+      $('#pfDesc').value = p.description || '';
+      $('#pfNotes').value = p.notes || '';
+      const sp = siteplanImg(p.id);
+      if (sp) { $('#pfPreviewImg').src = sp.dataUrl; $('#pfPreviewWrap').classList.remove('hidden'); }
+    } else {
+      $('#projectModalTitle').textContent = 'Tambah Perumahan Baru';
+      $('#pfId').value = '';
+      $('#projectForm').reset();
+      $('#pfStart').value = todayISO();
+    }
+    $('#projectModal').classList.add('open');
+  }
+  const closeProjectModal = () => $('#projectModal').classList.remove('open');
+  $('#projectModalClose').addEventListener('click', closeProjectModal);
+  $('#projectModalCancel').addEventListener('click', closeProjectModal);
+  $('#pfSiteplanFile').addEventListener('change', async e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      setLoading(true, 'Memproses gambar siteplan…');
+      state.projectTempSiteplan = await readImageFile(f, 2000, 0.86);
+      $('#pfPreviewImg').src = state.projectTempSiteplan.dataUrl;
+      $('#pfPreviewWrap').classList.remove('hidden');
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  });
+  $('#projectModalSave').addEventListener('click', async () => {
+    const name = $('#pfName').value.trim();
+    const loc = $('#pfLocation').value.trim();
+    if (!name || !loc) { toast('Nama dan lokasi perumahan wajib diisi.', 'warn'); return; }
+    const existingId = $('#pfId').value;
+    const pid = existingId || uid('prj');
+    const old = existingId ? state.projects.find(x => x.id === existingId) : null;
+    await dbPut('projects', {
+      id: pid,
+      name,
+      location: loc,
+      startDate: $('#pfStart').value,
+      description: $('#pfDesc').value.trim(),
+      notes: $('#pfNotes').value.trim(),
+      createdAt: old?.createdAt || Date.now(),
+      updatedAt: Date.now(),
+    });
+    if (state.projectTempSiteplan) {
+      const oldSp = siteplanImg(pid);
+      await dbPut('images', {
+        id: oldSp ? oldSp.id : uid('img'),
+        projectId: pid, kind: 'siteplan', refId: pid,
+        name: state.projectTempSiteplan.name,
+        mime: state.projectTempSiteplan.mime,
+        dataUrl: state.projectTempSiteplan.dataUrl,
+        createdAt: Date.now(),
+      });
+    }
+    if (!existingId) await dbPut('directors', defaultDirectorData(pid));
+    await refreshCache();
+    closeProjectModal();
+    toast(existingId ? 'Proyek berhasil diperbarui.' : 'Proyek perumahan baru berhasil ditambahkan.');
+    render();
+  });
+
+  async function deleteProject(pid) {
+    const p = state.projects.find(x => x.id === pid);
+    if (!p) return;
+    if (!confirm(`Hapus proyek "${p.name}" beserta seluruh kavling, gambar siteplan, dan laporan direksinya?`)) return;
+    await dbDel('projects', pid);
+    await dbDel('directors', pid);
+    for (const l of projectLots(pid)) await dbDel('lots', l.id);
+    for (const im of state.images.filter(x => x.projectId === pid)) await dbDel('images', im.id);
+    await refreshCache();
+    toast(`Proyek "${p.name}" telah dihapus.`);
+    state.view = 'dashboard';
+    render();
+  }
+
+  /* ================================================================
+     15. MODAL: LOT DETAIL (SECTIONS A-F)
+     ================================================================ */
+  function setLotFormReadOnly(ro) {
+    state.lotReadOnly = ro;
+    $('#lotForm').querySelectorAll('input, select, textarea').forEach(el => {
+      if (el.id === 'lfRemain' || el.id === 'lfId') return;
+      if (el.tagName === 'SELECT' || el.type === 'range' || el.type === 'file') el.disabled = ro;
+      else el.readOnly = ro;
+    });
+    $('#lotEditBtn').textContent = ro ? 'Edit Data' : 'Mode Baca';
+  }
+
+  function updateLotRemaining() {
+    const p = Number($('#lfPrice').value) || 0;
+    const f = Number($('#lfFee').value) || 0;
+    const d = Number($('#lfDp').value) || 0;
+    $('#lfRemain').value = rp(Math.max(0, p - f - d));
+  }
+  ['#lfPrice','#lfFee','#lfDp'].forEach(sel => $(sel).addEventListener('input', () => { updateLotRemaining(); state.lotDirty = true; }));
+  $('#lfBuildPct').addEventListener('input', e => {
+    $('#lfBuildPctLbl').textContent = e.target.value + '%';
+    $('#lfBuildBar').style.width = e.target.value + '%';
+    state.lotDirty = true;
+  });
+  $('#lotForm').addEventListener('input', () => { state.lotDirty = true; });
+  $('#lotForm').addEventListener('change', () => { state.lotDirty = true; });
+
+  function renderLotPhotos(lot) {
+    const bPhotos = state.images.filter(im => im.kind === 'lot-build' && im.refId === lot.id);
+    const hPhotos = state.images.filter(im => im.kind === 'lot-handover' && im.refId === lot.id);
+    $('#lfBuildPhotos').innerHTML = bPhotos.map(renderPhotoTile).join('');
+    $('#lfHandoverPhotos').innerHTML = hPhotos.map(renderPhotoTile).join('');
+    bindPhotoActions($('#lfBuildPhotos'), () => renderLotPhotos(lot));
+    bindPhotoActions($('#lfHandoverPhotos'), () => renderLotPhotos(lot));
+  }
+
+  function openLotModal(lid) {
+    const lot = state.lots.find(l => l.id === lid);
+    if (!lot) return;
+    state.selectedLotId = lid;
+    state.lotDirty = false;
+    $('#lfId').value = lot.id;
+    $('#lotModalTitle').textContent = `Kavling ${lot.code}`;
+    $('#lotModalSub').textContent = `Status saat ini: ${lot.status} – ${STATUS_META[lot.status]?.label || ''}`;
+
+    $('#lfCode').value = lot.code || '';
+    $('#lfStatus').value = lot.status || 'TS';
+    $('#lfUnitType').value = lot.unitType || '';
+
+    $('#lfName').value = lot.consumer?.name || '';
+    $('#lfNik').value = lot.consumer?.nik || '';
+    $('#lfPhone').value = lot.consumer?.phone || '';
+    $('#lfWa').value = lot.consumer?.wa || '';
+    $('#lfJob').value = lot.consumer?.job || '';
+    $('#lfMarketing').value = lot.consumer?.marketing || '';
+    $('#lfAddress').value = lot.consumer?.address || '';
+
+    $('#lfBookDate').value = lot.booking?.date || '';
+    $('#lfMethod').value = lot.booking?.method || 'KPR Bank BRI';
+    $('#lfPrice').value = lot.booking?.price ?? 0;
+    $('#lfFee').value = lot.booking?.fee ?? 0;
+    $('#lfDp').value = lot.booking?.dp ?? 0;
+    updateLotRemaining();
+
+    $('#lfSp3k').value = lot.kpr?.sp3k || 'Belum Ada';
+    $('#lfKprDate').value = lot.kpr?.submitDate || '';
+    $('#lfBankStatus').value = lot.kpr?.bankStatus || 'Belum Diajukan';
+    $('#lfAkadDate').value = lot.kpr?.akadDate || '';
+    $('#lfCertStatus').value = lot.kpr?.certStatus || 'Belum Pecah';
+    $('#lfImbStatus').value = lot.kpr?.imbStatus || 'Belum Terbit';
+    $('#lfDocNote').value = lot.kpr?.docNote || '';
+
+    const pct = Number(lot.build?.pct) || 0;
+    $('#lfBuildPct').value = pct;
+    $('#lfBuildPctLbl').textContent = pct + '%';
+    $('#lfBuildBar').style.width = pct + '%';
+    $('#lfBuildStage').value = lot.build?.stage || 'Belum Dimulai';
+    $('#lfBuildStart').value = lot.build?.startDate || '';
+    $('#lfBuildTarget').value = lot.build?.targetDate || '';
+
+    $('#lfBastStatus').value = lot.handover?.bastStatus || 'Belum BAST';
+    $('#lfHandoverDate').value = lot.handover?.date || '';
+    $('#lfKeyStatus').value = lot.handover?.keyStatus || 'Di Perusahaan';
+    $('#lfHandoverNote').value = lot.handover?.note || '';
+
+    $('#lfBuildPhoto').value = '';
+    $('#lfHandoverPhoto').value = '';
+    renderLotPhotos(lot);
+    setLotFormReadOnly(false);
+    $('#lotModal').classList.add('open');
+  }
+
+  function closeLotModal(force = false) {
+    if (!force && state.lotDirty && !confirm('Ada perubahan data yang belum disimpan. Tutup tanpa menyimpan?')) return;
+    $('#lotModal').classList.remove('open');
+    state.selectedLotId = null;
+    state.lotDirty = false;
+  }
+  $('#lotCloseX').addEventListener('click', () => closeLotModal(false));
+  $('#lotCloseBtn').addEventListener('click', () => closeLotModal(false));
+  $('#lotEditBtn').addEventListener('click', () => setLotFormReadOnly(!state.lotReadOnly));
+  $('#lotDeleteBtn').addEventListener('click', () => { if (state.selectedLotId) deleteLot(state.selectedLotId); });
+
+  $('#lfBuildPhoto').addEventListener('change', async e => {
+    const lot = state.lots.find(l => l.id === state.selectedLotId);
+    if (!lot) return;
+    await uploadProjectFiles(lot.projectId, 'lot-build', lot.id, e.target.files);
+    renderLotPhotos(lot);
+  });
+  $('#lfHandoverPhoto').addEventListener('change', async e => {
+    const lot = state.lots.find(l => l.id === state.selectedLotId);
+    if (!lot) return;
+    await uploadProjectFiles(lot.projectId, 'lot-handover', lot.id, e.target.files);
+    renderLotPhotos(lot);
+  });
+
+  $('#lotSaveBtn').addEventListener('click', async () => {
+    const lot = state.lots.find(l => l.id === $('#lfId').value);
+    if (!lot) return;
+    const code = $('#lfCode').value.trim();
+    if (!code) { toast('Kode kavling wajib diisi.', 'warn'); return; }
+    const dup = projectLots(lot.projectId).some(x => x.id !== lot.id && x.code.toLowerCase() === code.toLowerCase());
+    if (dup) { toast(`Kode kavling "${code}" sudah dipakai di proyek ini.`, 'warn'); return; }
+
+    lot.code = code;
+    lot.status = $('#lfStatus').value;
+    lot.unitType = $('#lfUnitType').value.trim();
+    lot.consumer = {
+      name: $('#lfName').value.trim(),
+      nik: $('#lfNik').value.trim(),
+      phone: $('#lfPhone').value.trim(),
+      wa: $('#lfWa').value.trim(),
+      job: $('#lfJob').value.trim(),
+      marketing: $('#lfMarketing').value.trim(),
+      address: $('#lfAddress').value.trim(),
+    };
+    lot.booking = {
+      date: $('#lfBookDate').value,
+      method: $('#lfMethod').value,
+      price: Number($('#lfPrice').value) || 0,
+      fee: Number($('#lfFee').value) || 0,
+      dp: Number($('#lfDp').value) || 0,
+    };
+    lot.kpr = {
+      sp3k: $('#lfSp3k').value,
+      submitDate: $('#lfKprDate').value,
+      bankStatus: $('#lfBankStatus').value,
+      akadDate: $('#lfAkadDate').value,
+      certStatus: $('#lfCertStatus').value,
+      imbStatus: $('#lfImbStatus').value,
+      docNote: $('#lfDocNote').value.trim(),
+    };
+    lot.build = {
+      pct: Number($('#lfBuildPct').value) || 0,
+      stage: $('#lfBuildStage').value,
+      startDate: $('#lfBuildStart').value,
+      targetDate: $('#lfBuildTarget').value,
+    };
+    lot.handover = {
+      bastStatus: $('#lfBastStatus').value,
+      date: $('#lfHandoverDate').value,
+      keyStatus: $('#lfKeyStatus').value,
+      note: $('#lfHandoverNote').value.trim(),
+    };
+    lot.updatedAt = Date.now();
+
+    try {
+      await dbPut('lots', lot);
+      await refreshCache();
+      state.lotDirty = false;
+      closeLotModal(true);
+      toast(`Data kavling ${lot.code} berhasil disimpan.`);
+      render();
+    } catch (err) {
+      toast('Gagal menyimpan data: ' + err.message, 'error');
+    }
+  });
+
+  /* Lightbox close */
+  $('#lightboxClose').addEventListener('click', () => $('#lightbox').classList.remove('open'));
+  $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') $('#lightbox').classList.remove('open'); });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if ($('#lightbox').classList.contains('open')) $('#lightbox').classList.remove('open');
+      else if ($('#lotModal').classList.contains('open')) closeLotModal(false);
+      else if ($('#projectModal').classList.contains('open')) closeProjectModal();
+    }
+  });
+
+  /* ================================================================
+     16. BOOT
+     ================================================================ */
+  (async () => {
+    try {
+      db = await openDB();
+      await ensureSeedData();
+      await refreshCache();
+      render();
+    } catch (err) {
+      console.error(err);
+      $('#viewRoot').innerHTML = `<div class="empty-state"><h3>Gagal membuka penyimpanan lokal</h3><p>${esc(err.message || 'Browser tidak mendukung IndexedDB.')}</p></div>`;
+    }
+  })();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.Capacitor) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

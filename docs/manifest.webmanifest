@@ -1,0 +1,17 @@
+{
+  "name": "D'VILLA Property & Housing Management System",
+  "short_name": "D'VILLA",
+  "description": "Sistem manajemen properti & perumahan D'VILLA, berjalan offline di perangkat.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#083A28",
+  "theme_color": "#083A28",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
