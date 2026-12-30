@@ -1,4 +1,4 @@
-const CACHE = 'dvilla-shell-v2';
+﻿const CACHE = 'dvilla-shell-v3';
 const ASSETS = [
   './',
   './index.html',

@@ -22,7 +22,7 @@
   --emerald-50:  #ECFDF5;
 
   --white: #FFFFFF;
-  --bg:    #F4F6F5;
+  --bg:    #ECEFED;
   --bg-2:  #ECEFEE;
   --line:  #DCE3DF;
   --line-2:#C9D3CE;
@@ -173,7 +173,7 @@ img { max-width: 100%; display: block; }
 .topbar {
   position: sticky; top: 0; z-index: 25;
   height: var(--header-h);
-  background: rgba(244, 246, 245, 0.72);
+  background: rgba(236, 239, 237, 0.78);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(20, 32, 27, 0.06);
@@ -521,6 +521,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lot-cards { display: none; }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 th, td { padding: 12px 12px; border-bottom: 1px solid rgba(20,32,27,0.06); text-align: left; vertical-align: middle; }
 th {
@@ -785,6 +786,41 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .text-muted { color: var(--muted); font-size: 13px; }
 .text-sm { font-size: 12.5px; }
 
+/* ---------- Mobile dock & hero (Fairlead-inspired) ---------- */
+.dock { display: none; }
+.m-hero { display: none; }
+
+@media (max-width: 900px) {
+  .dock {
+    position: fixed; z-index: 45;
+    left: 14px; right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: stretch; padding: 4px;
+    border-radius: 999px;
+    background: rgba(5, 30, 20, 0.94);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(5,38,26,0.34), inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .dock-ind {
+    position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; opacity: 0;
+    border-radius: 999px; background: var(--emerald-500);
+    transition: transform 0.46s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.46s cubic-bezier(0.3, 1.25, 0.4, 1), opacity 0.2s ease;
+  }
+  .dock-item {
+    position: relative; z-index: 1; flex: 1; height: 48px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border-radius: 999px; color: rgba(236, 243, 239, 0.7);
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.005em;
+    transition: color 0.25s ease, transform 0.3s var(--ease-spring);
+    touch-action: manipulation;
+  }
+  .dock-item svg { width: 20px; height: 20px; }
+  .dock-item.active { color: #04231A; }
+  .dock-item:disabled { opacity: 0.35; }
+  .dock-item:active { transform: scale(0.93); transition-duration: 0.08s; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -795,9 +831,102 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .sidebar { transform: translateX(-100%); }
   .sidebar.open { transform: translateX(0); }
   .main-wrap { margin-left: 0; }
-  .menu-btn { display: grid; }
-  .content { padding: 16px 14px 40px; }
+  .menu-btn { display: none; }
+  .content { padding: 16px 14px calc(100px + env(safe-area-inset-bottom, 0px)); }
   .topbar { padding: 0 14px; }
+  .topbar-title p { display: none; }
+  .topbar-title h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .toast-wrap { left: 14px; right: 14px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); max-width: none; align-items: stretch; }
+  .chart-box { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .m-hero + .kpi-grid { display: none; }
+  #topAddProject { border-radius: 999px; }
+  .m-hero {
+    display: flex; flex-direction: column;
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 20px 18px 16px; margin-bottom: 18px;
+    border: 1px solid rgba(20,32,27,0.07); box-shadow: var(--shadow);
+  }
+  .m-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .m-hero-top h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; color: var(--text); }
+  .m-hero-chip { background: var(--emerald-50); color: var(--emerald-800); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .m-hero-value { font-size: clamp(54px, 17vw, 72px); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; margin: 12px 0 0 -3px; font-variant-numeric: tabular-nums; color: var(--text); }
+  .m-hero-sub { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .m-hero-stats { display: flex; margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(20,32,27,0.07); }
+  .m-hero-stats > div { flex: 1; min-width: 0; padding-left: 9px; border-left: 1px solid rgba(20,32,27,0.07); }
+  .m-hero-stats > div:first-child { padding-left: 0; border-left: 0; }
+  .m-hero-stats strong { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--text); }
+  .m-hero-stats span { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
+  .m-hero-stats i { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .project-grid { grid-template-columns: 1fr; }
+  .section-head { margin-bottom: 12px; }
+  .section-head h2 { font-size: 19px; }
+  .section-head p { font-size: 12.5px; }
+  .toolbar { gap: 8px; margin-bottom: 14px; }
+  .search-box { flex: 1 0 100%; max-width: none; min-width: 0; }
+  .search-box input { border-radius: 999px; padding-left: 42px; min-height: 46px; }
+  #dashAddBtn { flex: 1 0 100%; border-radius: 999px; }
+  .btn { border-radius: 999px; }
+  .btn-icon { border-radius: 50%; }
+  .project-body { padding: 16px; }
+  .tabs { display: flex; width: 100%; border-radius: 999px; padding: 4px; }
+  .tab { flex: 1 0 auto; justify-content: center; border-radius: 999px; min-height: 42px; padding: 0 13px; }
+  .sub-tabs { border-radius: 999px; }
+  .sub-tab { border-radius: 999px; min-height: 38px; }
+  .mode-btn { border-radius: 999px; }
+  .toast { border-radius: 999px; padding: 13px 18px; }
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .col-span-2 { grid-column: span 1; }
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal { width: 100%; max-height: 94svh; border-radius: 26px 26px 0 0; }
+  .modal-backdrop.open .modal { animation: sheetIn 0.46s var(--ease-out) both; }
+  .modal-backdrop.closing .modal { animation: sheetOut 0.19s ease-in both; }
+  .topbar-actions .hide-sm { display: none; }
+
+  /* Project header compact */
+  .flex-between.mb-12 { flex-wrap: nowrap; gap: 6px; }
+  .flex-between.mb-12 > .flex { gap: 6px; flex-wrap: nowrap; }
+  #backDash { flex: none; width: 40px; min-height: 40px; padding: 0; font-size: 0; border-radius: 50%; }
+  #backDash::before { content: '←'; font-size: 18px; line-height: 1; }
+  #editCurrProj, #delCurrProj { padding: 0 11px; font-size: 12.5px; }
+
+  /* Toolbar: reports & lots */
+  .toolbar > .btn { flex: 1 1 auto; }
+  #repProj, #repPeriod { flex: 1 1 100%; width: 100%; min-height: 46px; border-radius: 999px !important; padding: 0 16px !important; font-size: 14px; }
+  #viewRoot .kpi-grid[style] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #viewRoot .kpi-grid[style] .kpi-value { font-size: 15px !important; letter-spacing: -0.01em; }
+  #viewRoot .kpi-grid[style] .kpi-label { font-size: 11.5px; }
+
+  /* Lots: mobile card list */
+  .lots-card .table-wrap { display: none; }
+  .lot-cards { display: block; }
+  .lot-row { display: flex; align-items: stretch; gap: 6px; padding: 12px 12px 12px 16px; border-bottom: 1px solid rgba(20,32,27,0.06); }
+  .lot-row:last-child { border-bottom: 0; }
+  .lot-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left; color: inherit; background: transparent; border: 0; padding: 0; border-radius: 10px; font: inherit; }
+  .lot-row-main:active { opacity: 0.65; }
+  .lot-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lot-row-top strong { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; color: var(--emerald-900); }
+  .lot-row-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lot-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+  .lot-row-price { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+  .lot-row-pct { font-size: 12px; font-weight: 700; color: var(--emerald-800); }
+  .lot-row .progress-track { display: block; height: 7px; }
+  .lot-row .progress-fill { display: block; }
+  .lot-row-del { align-self: center; flex: none; width: 36px; min-height: 36px; }
+  .lot-empty { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  /* Siteplan toolbar compact */
+  .sp-toolbar { padding: 10px 10px; gap: 8px; }
+  .sp-toolbar .sp-tools-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .sp-toolbar .sp-tools-group::-webkit-scrollbar { display: none; }
+  .sp-toolbar .sp-tools-group:first-child { flex: 1 0 100%; }
+  .sp-toolbar .mode-btn { flex: none; min-height: 36px; padding: 0 11px; font-size: 12px; }
+  .sp-toolbar .mode-btn svg { width: 13px; height: 13px; }
+  .sp-toolbar .btn-sm { min-height: 36px; }
+  .sp-toolbar .btn-icon { width: 36px; min-height: 36px; }
+  .sp-toolbar .zoom-readout { min-width: 40px; }
+  .sp-banner { padding: 8px 12px; font-size: 12px; }
 }
 @media (max-width: 640px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -809,10 +938,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .modal-backdrop.open .modal { animation: sheetIn 0.46s var(--ease-out) both; }
   .modal-backdrop.closing .modal { animation: sheetOut 0.19s ease-in both; }
   .topbar-actions .hide-sm { display: none; }
-  .content { padding: 16px 14px 40px; }
+  .content { padding: 16px 14px calc(100px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .dock { background: var(--emerald-950); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sidebar { background: linear-gradient(180deg, var(--emerald-950), var(--emerald-900)); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .project-chip { background: var(--emerald-900); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sp-toolbar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -839,7 +969,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .sp-pin:hover, .sp-pin.selected { transform: translate(-50%, -50%); }
 }
 @media print {
-  .sidebar, .topbar, .tabs, .toolbar, .btn, .sp-toolbar, .toast-wrap { display: none !important; }
+  .sidebar, .topbar, .tabs, .toolbar, .btn, .sp-toolbar, .toast-wrap, .dock, .m-hero { display: none !important; }
+  .kpi-grid { display: grid !important; }
   .main-wrap { margin-left: 0; }
   .card { box-shadow: none; break-inside: avoid; }
 }
@@ -911,6 +1042,26 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
     <main class="content" id="viewRoot" tabindex="-1"></main>
   </div>
 </div>
+
+<nav class="dock" id="dock" aria-label="Navigasi utama">
+  <span class="dock-ind" id="dockInd" aria-hidden="true"></span>
+  <button class="dock-item active" type="button" data-nav="dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Dashboard</span>
+  </button>
+  <button class="dock-item" type="button" data-nav="project" id="dockProjectBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 11h1M14 11h1M9 15h1M14 15h1"/></svg>
+    <span>Proyek</span>
+  </button>
+  <button class="dock-item" type="button" data-nav="reports">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+    <span>Laporan</span>
+  </button>
+  <button class="dock-item" type="button" data-nav="backup">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Backup</span>
+  </button>
+</nav>
 
 <!-- Modal Project Form -->
 <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
@@ -1580,11 +1731,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
      5. NAVIGATION & SIDEBAR
      ================================================================ */
   function updateSidebar() {
-    $$('.nav-item[data-nav]').forEach(btn => {
+    $$('.nav-item[data-nav], .dock-item[data-nav]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.nav === state.view);
     });
     const projBtn = $('#navProjectBtn');
     projBtn.disabled = !state.activeProjectId;
+    const dockProjBtn = $('#dockProjectBtn');
+    if (dockProjBtn) dockProjBtn.disabled = !state.activeProjectId;
+    updateDockIndicator();
 
     const list = $('#sidebarProjects');
     if (!state.projects.length) {
@@ -1610,13 +1764,24 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
     $('#sidebar').classList.remove('open');
     $('#sidebarBackdrop').classList.remove('open');
   }
+  function updateDockIndicator() {
+    const dock = $('#dock');
+    const ind = $('#dockInd');
+    if (!dock || !ind) return;
+    const active = dock.querySelector('.dock-item.active');
+    if (!active || !active.offsetWidth) { ind.style.opacity = '0'; return; }
+    ind.style.opacity = '1';
+    ind.style.width = active.offsetWidth + 'px';
+    ind.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+  window.addEventListener('resize', updateDockIndicator);
   $('#menuBtn').addEventListener('click', () => {
     $('#sidebar').classList.toggle('open');
     $('#sidebarBackdrop').classList.toggle('open');
   });
   $('#sidebarBackdrop').addEventListener('click', closeMobileSidebar);
 
-  $$('.nav-item[data-nav]').forEach(btn => btn.addEventListener('click', () => {
+  $$('.nav-item[data-nav], .dock-item[data-nav]').forEach(btn => btn.addEventListener('click', () => {
     const target = btn.dataset.nav;
     if (target === 'project' && !state.activeProjectId) return;
     state.view = target;
@@ -1675,6 +1840,22 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
       (p.name + ' ' + (p.location || '')).toLowerCase().includes(state.searchProject.trim().toLowerCase())
     );
     root.innerHTML = `
+      <div class="m-hero">
+        <div class="m-hero-top">
+          <h3>Total Unit</h3>
+          <span class="m-hero-chip">${state.projects.length} proyek</span>
+        </div>
+        <div class="m-hero-value">${allStats.total}</div>
+        <div class="m-hero-sub">Semua kavling dari seluruh perumahan terdaftar</div>
+        <div class="m-hero-stats">
+          <div><strong>${allStats.TS}</strong><span><i style="background:var(--st-ts)"></i>Tersedia</span></div>
+          <div><strong>${allStats.BK}</strong><span><i style="background:var(--st-bk)"></i>Booking</span></div>
+          <div><strong>${allStats.KPR}</strong><span><i style="background:var(--st-kpr)"></i>KPR</span></div>
+          <div><strong>${allStats.TJ}</strong><span><i style="background:var(--st-tj)"></i>Terjual</span></div>
+          <div><strong>${allStats.ST}</strong><span><i style="background:var(--st-st)"></i>Serah</span></div>
+        </div>
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi-card accent">
           <span class="kpi-label">Total Proyek</span>
@@ -1810,6 +1991,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
       state.projectTab = b.dataset.ptab;
       renderProjectView(root, p);
     }));
+
+    const tabBar = root.querySelector('.tabs');
+    const activeTab = tabBar?.querySelector('.tab.active');
+    if (tabBar && activeTab) {
+      const br = tabBar.getBoundingClientRect(), ar = activeTab.getBoundingClientRect();
+      tabBar.scrollLeft += (ar.left - br.left) - (tabBar.clientWidth - ar.width) / 2;
+    }
 
     const body = $('#projectTabBody');
     if (state.projectTab === 'siteplan') renderSiteplanTab(body, p, lots);
@@ -2171,7 +2359,30 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
         <button class="btn btn-primary btn-sm" id="addLotManual" type="button">+ Tambah Kavling</button>
       </div>
 
-      <div class="card">
+      <div class="card lots-card">
+        <div class="lot-cards">
+          ${list.length ? list.map(l => {
+            const pr = Number(l.booking?.price) || 0;
+            const pct = l.build?.pct || 0;
+            return `<div class="lot-row">
+              <button class="lot-row-main" type="button" data-open-lot="${esc(l.id)}">
+                <span class="lot-row-top">
+                  <strong>${esc(l.code)}</strong>
+                  <span class="badge badge-${l.status}">${l.status} · ${STATUS_META[l.status]?.label || ''}</span>
+                </span>
+                <span class="lot-row-sub">${esc(l.unitType || '—')} · ${esc(l.consumer?.name || 'Belum ada konsumen')}</span>
+                <span class="lot-row-foot">
+                  <span class="lot-row-price">${rp(pr)}</span>
+                  <span class="lot-row-pct">${pct}%</span>
+                </span>
+                <span class="progress-track"><span class="progress-fill" style="width:${pct}%"></span></span>
+              </button>
+              <button class="btn btn-danger btn-sm btn-icon lot-row-del" type="button" aria-label="Hapus kavling ${esc(l.code)}" data-del-lot="${esc(l.id)}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>`;
+          }).join('') : `<div class="lot-empty">Tidak ada kavling yang sesuai filter.</div>`}
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
